@@ -25,6 +25,7 @@ bind -m vi-insert 'Control-l: clear-screen'
 alias rm='rm -I'
 alias cp='cp -i'
 alias mv='mv -i'
+alias pwd='pwd | tee >(wl-copy)'
 
 alias ..='cd ..'
 alias ...='cd ../..'
