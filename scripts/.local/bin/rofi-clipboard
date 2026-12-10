@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Clipboard history picker: cliphist + rofi (theme: ~/.config/rofi/pink-list.rasi).
+# rofi counterpart of waybar-clipboard (fuzzel).
+
+entries=$(cliphist list)
+[ -n "$entries" ] || exit 0
+
+# cliphist lines are "<id>\t<content>": show only the content, return the whole line.
+selection=$(printf '%s\n' "$entries" | rofi -dmenu -i -no-show-icons \
+    -theme pink-list -p "Clipboard" \
+    -display-columns 2 -display-column-separator '\t')
+[ -n "$selection" ] && printf '%s' "$selection" | cliphist decode | wl-copy

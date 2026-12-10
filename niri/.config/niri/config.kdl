@@ -281,6 +281,9 @@ spawn-at-startup "dunst"
 // and always lock before the system suspends.
 spawn-at-startup "swayidle" "-w" "timeout" "300" "swaylock -f" "timeout" "480" "niri msg action power-off-monitors" "resume" "niri msg action power-on-monitors" "before-sleep" "swaylock -f"
 
+// Polkit authentication agent (password prompts for GUI apps needing root)
+spawn-at-startup "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"
+
 // This line starts fcitx5
 spawn-at-startup "fcitx5"
 
@@ -340,6 +343,12 @@ window-rule {
     // You can get away with just app-id="wezterm" if you want.
     match app-id=r#"^org\.wezfurlong\.wezterm$"#
     default-column-width {}
+}
+
+// Open the satty annotation window as floating.
+window-rule {
+    match app-id=r#"^com\.gabm\.satty$"#
+    open-floating true
 }
 
 // Open the Firefox picture-in-picture player as floating by default.
@@ -485,9 +494,21 @@ binds {
     Mod+Shift+C hotkey-overlay-title="Open Codex" {
         spawn "kitty" "--hold" "--execute" "codex";
     }
-    Mod+D { spawn "fuzzel"; }
+    // Launcher: rofi (config in ~/.config/rofi), apps only
+    Mod+D hotkey-overlay-title="Launch an Application: rofi" { spawn "rofi" "-show" "drun"; }
+    // Calculator: rofi-calc (libqalculate). Enter copies the result to the clipboard.
+    Mod+Shift+D hotkey-overlay-title="Calculator: rofi-calc" {
+        spawn "rofi" "-show" "calc" "-modi" "calc" "-theme" "pink-calc" "-display-calc" "=" "-no-show-match" "-no-sort" "-calc-command" "printf %s '{result}' | wl-copy";
+    }
+    // Fallback launcher without icons, bottom bar
+    // Mod+D { spawn "wmenu-run" "-b" "-i" "-f" "JetBrainsMono Nerd Font 11" "-p" "Run" "-N" "0b0b0d" "-n" "e7dfe8" "-M" "0b0b0d" "-m" "ffb6c1" "-S" "3d2935" "-s" "fff0f5"; }
+    // Emoji picker: rofi-emoji
+    Mod+Semicolon hotkey-overlay-title="Emoji Picker: rofi-emoji" {
+        spawn "rofi" "-show" "emoji" "-modi" "emoji" "-no-show-icons" "-emoji-format" "{emoji}" "-matching" "normal" "-no-sort" "-theme-str" "listview { columns: 24; } element { padding: 2px 0; spacing: 0; } element-icon { enabled: false; } element-text { horizontal-align: 0.5; }";
+    }
     Mod+Shift+N hotkey-overlay-title="Notification History" {
-        spawn "/home/Juliet/.local/bin/waybar-notifications" "show";
+        // fuzzel: spawn "/home/Juliet/.local/bin/waybar-notifications" "show";
+        spawn "/home/Juliet/.local/bin/rofi-notifications";
     }
     Mod+Alt+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"; }
 
@@ -599,9 +620,8 @@ binds {
     Mod+Shift+I         { move-workspace-up; }
 
     Mod+Shift+V hotkey-overlay-title="Clipboard History" {
-        spawn-sh "selection=$(cliphist list | fuzzel --dmenu --with-nth=2 --no-run-if-empty --prompt='Clipboard> '
-        --prompt='Clipboard> '); [ -n \"$selection\" ] && printf '%s' \"$selection\" | cliphist decode |
-        wl-copy"
+        // fuzzel: spawn "/home/Juliet/.local/bin/waybar-clipboard";
+        spawn "/home/Juliet/.local/bin/rofi-clipboard";
     }
     // You can bind mouse wheel scroll ticks using the following syntax.
     // These binds will change direction based on the natural-scroll setting.
@@ -727,6 +747,17 @@ binds {
     Print { screenshot; }
     Ctrl+Print { screenshot-screen; }
     Alt+Print { screenshot-window; }
+    // Select a region, then annotate it in satty (Enter: copy to clipboard, Ctrl+S: save)
+    Shift+Print hotkey-overlay-title="Annotate Screenshot: satty" {
+        spawn-sh "g=$(slurp -d) || exit; grim -g \"$g\" - | satty --filename - --output-filename ~/media/pics/ss/%Y%m%d_%H:%M:%S-satty.png --copy-command wl-copy --early-exit --actions-on-enter save-to-clipboard";
+    }
+    // Keyboard pointer: wl-kbptr (config: ~/.config/wl-kbptr/config)
+    // Split: h/j/k/l or arrows keep that half, Enter = left click, g/n/b = left/right/middle, Backspace = undo
+    Mod+G hotkey-overlay-title="Keyboard Click (hjkl): wl-kbptr" { spawn "wl-kbptr" "-o" "modes=split,click"; }
+    // Drag (-d) needs wl-kbptr > 0.4.1; re-enable after the package updates:
+    // Mod+Shift+G hotkey-overlay-title="Keyboard Drag (hjkl): wl-kbptr" { spawn "wl-kbptr" "-o" "modes=split,click" "-d"; }
+    // Tile labels, then refine
+    Mod+Ctrl+G hotkey-overlay-title="Keyboard Click (labels): wl-kbptr" { spawn "wl-kbptr" "-o" "modes=tile,bisect,click"; }
     Mod+Shift+O hotkey-overlay-title="OCR Selected Area to Clipboard" {
         spawn-sh "bash ~/.local/bin/ocr-selection";
     }

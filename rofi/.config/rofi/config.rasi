@@ -1,0 +1,24 @@
+/* rofi: bottom bar launcher, pink theme matching the old fuzzel/wmenu setup */
+configuration {
+    modi:                "drun";
+    show-icons:          true;
+    icon-theme:          "Papirus-Dark";
+    terminal:            "kitty";
+    font:                "JetBrainsMono Nerd Font 11";
+    matching:            "fuzzy";
+    sort:                true;
+    sorting-method:      "fzf";
+    /* Most-used apps first (history in ~/.cache/rofi3.druncache); default size 25 */
+    disable-history:     false;
+    max-history-size:    100;
+    drun-display-format: "{name}";
+    display-drun:        "Apps";
+    kb-element-next:     "Right,Control+n,Tab";
+    kb-element-prev:     "Left,Control+p,ISO_Left_Tab";
+    kb-move-char-forward:  "Control+f";
+    kb-move-char-back:     "Control+b";
+    kb-row-down:         "Down";
+    kb-row-up:           "Up";
+}
+
+@theme "pink-bar"

@@ -1,0 +1,41 @@
+# wl-kbptr: pink theme matching rofi (pink-bar.rasi) and nvim juliet.lua
+# Mod+G: hjkl split click, Mod+Ctrl+G: tile labels (niri config.kdl)
+
+[general]
+# Modes are chosen per keybind in niri (-o modes=...).
+# 8 label keys + left / right / middle click. Right click moved from h to n
+# so h/j/k/l are free for split mode.
+home_row_keys=asdfjkl;gnb
+
+[mode_tile]
+label_color=#e7dfe8ff
+label_select_color=#ffb6c1ff
+unselectable_bg_color=#0b0b0d99
+selectable_bg_color=#3d293544
+selectable_border_color=#b9788a88
+label_font_family=JetBrainsMono Nerd Font
+label_font_size=8 50% 100
+label_symbols=abcdefghijklmnopqrstuvwxyz
+
+[mode_bisect]
+label_color=#fff0f5ee
+label_font_size=20
+label_font_family=JetBrainsMono Nerd Font
+label_padding=12
+pointer_size=20
+pointer_color=#ff5577ee
+unselectable_bg_color=#0b0b0d99
+even_area_bg_color=#3d293544
+even_area_border_color=#b9788a88
+odd_area_bg_color=#682c8244
+odd_area_border_color=#c8557788
+history_border_color=#ffb6c166
+
+[mode_split]
+pointer_size=20
+pointer_color=#ff5577ee
+bg_color=#0b0b0dcc
+area_bg_color=#ffb6c10d
+vertical_color=#ffb6c1cc
+horizontal_color=#bb9af7cc
+history_border_color=#ffb6c1aa

@@ -52,7 +52,8 @@
     sticky_history = yes
     history_length = 50
 
-    dmenu = /usr/bin/fuzzel --dmenu --prompt dunst:
+    # fuzzel: dmenu = /usr/bin/fuzzel --dmenu --prompt dunst:
+    dmenu = /usr/bin/rofi -dmenu -i -no-show-icons -theme pink-list -p dunst
     browser = /usr/bin/xdg-open
     always_run_script = false
 
