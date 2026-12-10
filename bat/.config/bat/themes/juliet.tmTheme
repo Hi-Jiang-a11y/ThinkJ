@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>name</key><string>juliet</string>
+<key>settings</key><array>
+<dict><key>settings</key><dict><key>foreground</key><string>#ffffff</string><key>background</key><string>#0b0b0d</string><key>caret</key><string>#ffb6c1</string><key>selection</key><string>#75506f</string><key>lineHighlight</key><string>#24202b</string><key>gutterForeground</key><string>#808080</string></dict></dict>
+<dict><key>name</key><string>Comment</string><key>scope</key><string>comment, punctuation.definition.comment</string><key>settings</key><dict><key>foreground</key><string>#808080</string><key>fontStyle</key><string>italic</string></dict></dict>
+<dict><key>name</key><string>String</string><key>scope</key><string>string, string.quoted, string.interpolated, markup.raw</string><key>settings</key><dict><key>foreground</key><string>#9ece6a</string></dict></dict>
+<dict><key>name</key><string>Escape</string><key>scope</key><string>constant.character.escape, string.regexp</string><key>settings</key><dict><key>foreground</key><string>#ffa500</string></dict></dict>
+<dict><key>name</key><string>Constant</string><key>scope</key><string>constant, constant.numeric, constant.language, constant.character, support.constant</string><key>settings</key><dict><key>foreground</key><string>#DCD0FF</string></dict></dict>
+<dict><key>name</key><string>Keyword</string><key>scope</key><string>keyword, keyword.control, keyword.operator.word, storage.modifier</string><key>settings</key><dict><key>foreground</key><string>#ffb6c1</string><key>fontStyle</key><string>bold</string></dict></dict>
+<dict><key>name</key><string>Operator</string><key>scope</key><string>keyword.operator</string><key>settings</key><dict><key>foreground</key><string>#ffb6c1</string></dict></dict>
+<dict><key>name</key><string>Type</string><key>scope</key><string>storage.type, entity.name.type, support.type, entity.name.class, support.class, entity.other.inherited-class</string><key>settings</key><dict><key>foreground</key><string>#60ff60</string><key>fontStyle</key><string>bold</string></dict></dict>
+<dict><key>name</key><string>Function</string><key>scope</key><string>entity.name.function, support.function, variable.function, meta.function-call entity.name.function</string><key>settings</key><dict><key>foreground</key><string>#bb9af7</string></dict></dict>
+<dict><key>name</key><string>Builtin func</string><key>scope</key><string>support.function.builtin, variable.function.builtin</string><key>settings</key><dict><key>foreground</key><string>#ffb6c1</string></dict></dict>
+<dict><key>name</key><string>Identifier</string><key>scope</key><string>entity.name, variable.parameter, entity.name.tag</string><key>settings</key><dict><key>foreground</key><string>#ff5577</string><key>fontStyle</key><string>bold</string></dict></dict>
+<dict><key>name</key><string>Variable</string><key>scope</key><string>variable, variable.other</string><key>settings</key><dict><key>foreground</key><string>#ffffff</string></dict></dict>
+<dict><key>name</key><string>Property</string><key>scope</key><string>variable.other.member, variable.other.property, meta.property-name, support.type.property-name, entity.other.attribute-name, meta.mapping.key string</string><key>settings</key><dict><key>foreground</key><string>#7dcfff</string></dict></dict>
+<dict><key>name</key><string>PreProc</string><key>scope</key><string>meta.preprocessor, keyword.control.import, keyword.control.directive, keyword.other.import, entity.name.function.preprocessor, meta.annotation, meta.attribute</string><key>settings</key><dict><key>foreground</key><string>#ff80ff</string></dict></dict>
+<dict><key>name</key><string>Special</string><key>scope</key><string>constant.other.placeholder, support.variable, variable.language</string><key>settings</key><dict><key>foreground</key><string>#ffa500</string></dict></dict>
+<dict><key>name</key><string>Delimiter</string><key>scope</key><string>punctuation</string><key>settings</key><dict><key>foreground</key><string>#ffffff</string></dict></dict>
+<dict><key>name</key><string>Heading</string><key>scope</key><string>markup.heading, entity.name.section</string><key>settings</key><dict><key>foreground</key><string>#c85577</string><key>fontStyle</key><string>bold</string></dict></dict>
+<dict><key>name</key><string>Link</string><key>scope</key><string>markup.underline.link, string.other.link</string><key>settings</key><dict><key>foreground</key><string>#80a0ff</string><key>fontStyle</key><string>underline</string></dict></dict>
+<dict><key>name</key><string>Bold</string><key>scope</key><string>markup.bold</string><key>settings</key><dict><key>fontStyle</key><string>bold</string></dict></dict>
+<dict><key>name</key><string>Italic</string><key>scope</key><string>markup.italic</string><key>settings</key><dict><key>fontStyle</key><string>italic</string></dict></dict>
+<dict><key>name</key><string>Inserted</string><key>scope</key><string>markup.inserted</string><key>settings</key><dict><key>foreground</key><string>#60ff60</string></dict></dict>
+<dict><key>name</key><string>Deleted</string><key>scope</key><string>markup.deleted</string><key>settings</key><dict><key>foreground</key><string>#ff5577</string></dict></dict>
+<dict><key>name</key><string>Changed</string><key>scope</key><string>markup.changed</string><key>settings</key><dict><key>foreground</key><string>#bb9af7</string></dict></dict>
+<dict><key>name</key><string>Invalid</string><key>scope</key><string>invalid</string><key>settings</key><dict><key>foreground</key><string>#ffffff</string></dict></dict>
+</array></dict></plist>

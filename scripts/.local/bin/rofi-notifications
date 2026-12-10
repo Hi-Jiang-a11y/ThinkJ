@@ -1,0 +1,58 @@
+#!/usr/bin/env python3
+"""Dunst notification history picker using rofi.
+
+rofi counterpart of `waybar-notifications show` (fuzzel). Reads history the same
+way by loading waybar-notifications from this directory, so the ncmpcpp filter
+and history parsing stay in one place. Counting/monitoring is still done by
+`waybar-notifications monitor`.
+"""
+
+import importlib.machinery
+import importlib.util
+import os
+import subprocess
+
+here = os.path.dirname(os.path.realpath(__file__))
+loader = importlib.machinery.SourceFileLoader(
+    "waybar_notifications", os.path.join(here, "waybar-notifications")
+)
+spec = importlib.util.spec_from_loader(loader.name, loader)
+wn = importlib.util.module_from_spec(spec)
+loader.exec_module(wn)
+
+
+def main():
+    entries = []
+    notification_ids = []
+    for notification in wn.history():
+        notification_id = wn.field(notification, "id")
+        if not notification_id or wn.is_ncmpcpp(notification):
+            continue
+        app = wn.field(notification, "appname")
+        summary = wn.field(notification, "summary") or "(no title)"
+        body = wn.field(notification, "body")
+        text = f"{app}: {summary}" if app else summary
+        if body:
+            text += f" — {body}"
+        notification_ids.append(notification_id)
+        entries.append(text)
+    if not entries:
+        return
+
+    picker = subprocess.run(
+        [
+            "rofi", "-dmenu", "-i", "-no-show-icons", "-theme", "pink-list",
+            "-p", "Notifications", "-format", "i",
+        ],
+        input="\n".join(entries) + "\n",
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    selected = picker.stdout.strip()
+    if selected.isdigit() and int(selected) < len(notification_ids):
+        wn.dunstctl("history-pop", notification_ids[int(selected)])
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,74 @@
+* {
+    bg:        #0b0b0d;
+    fg:        #e7dfe8;
+    muted:     #958b98;
+    accent:    #ffb6c1;
+    sel-bg:    #3d2935;
+    sel-fg:    #fff0f5;
+
+    background-color: transparent;
+    text-color:       @fg;
+    spacing:          0;
+}
+
+window {
+    location:         south;
+    anchor:           south;
+    width:            100%;
+    background-color: @bg;
+    border:           1px 0 0 0;
+    border-color:     #b9788a;
+}
+
+mainbox {
+    orientation: horizontal;
+    children:    [ inputbar, listview ];
+    padding:     4px 8px;
+    spacing:     12px;
+}
+
+inputbar {
+    expand:   false;
+    width:    20%;
+    children: [ entry ];
+}
+entry {
+    placeholder:       "search…";
+    placeholder-color: @muted;
+    padding:           2px 0;
+    cursor-color:      @accent;
+}
+
+/* A 1-row grid instead of layout: horizontal. The horizontal layout is rofi's
+   dmenu-style "bar view": it anchors items to whichever edge you scroll toward,
+   so the row jumps left/right. A grid pages in fixed, equal-width slots. */
+listview {
+    layout:        vertical;
+    flow:          horizontal;
+    lines:         1;
+    columns:       5;
+    fixed-columns: true;
+    spacing:       4px;
+    scrollbar:     false;
+    scroll-method: 0;
+}
+
+element {
+    padding:     2px 8px;
+    spacing:     6px;
+    orientation: horizontal;
+}
+element selected {
+    background-color: @sel-bg;
+}
+element-icon {
+    size: 1.2em;
+}
+element-text {
+    text-color:     inherit;
+    highlight:      bold #ffb6c1;
+    vertical-align: 0.5;
+}
+element selected element-text {
+    text-color: @sel-fg;
+}

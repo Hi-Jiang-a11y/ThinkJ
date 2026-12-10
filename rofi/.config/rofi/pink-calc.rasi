@@ -1,0 +1,34 @@
+/* Calculator (rofi-calc): same bottom bar as pink-bar, plus the live result.
+   Layout: [ = ][ input ][ result ][ history... ] */
+@import "pink-bar"
+
+mainbox {
+    children: [ inputbar, message, listview ];
+}
+
+inputbar {
+    width:    16em;
+    children: [ prompt, entry ];
+    spacing:  8px;
+}
+prompt {
+    text-color: @accent;
+    padding:    2px 0;
+}
+entry {
+    placeholder: "12*7, 5 inch to cm…";
+}
+
+message {
+    expand:  false;
+    width:   18em;
+}
+textbox {
+    text-color:     @accent;
+    padding:        2px 8px;
+    vertical-align: 0.5;
+}
+
+listview {
+    columns: 4;
+}

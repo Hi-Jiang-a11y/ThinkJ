@@ -1,0 +1,44 @@
+/* Vertical list picker (clipboard, notifications): same colors as pink-bar.
+   Pops up from the bottom-right corner of the screen. */
+@import "pink-bar"
+
+window {
+    location: southeast;
+    anchor:   southeast;
+    width:    34em;
+    x-offset: 0;
+    y-offset: 0;
+    /* flush with the screen edges: border only on the two inner sides */
+    border:   1px 0 0 1px;
+}
+
+mainbox {
+    orientation: vertical;
+    children:    [ inputbar, listview ];
+    padding:     8px;
+    spacing:     8px;
+}
+
+inputbar {
+    width:    100%;
+    children: [ prompt, entry ];
+    spacing:  8px;
+}
+prompt {
+    text-color: @accent;
+    padding:    2px 0;
+}
+
+listview {
+    layout:        vertical;
+    flow:          vertical;
+    columns:       1;
+    lines:         10;
+    fixed-columns: false;
+    fixed-height:  false;
+    dynamic:       true;
+}
+
+element-text {
+    vertical-align: 0.5;
+}
