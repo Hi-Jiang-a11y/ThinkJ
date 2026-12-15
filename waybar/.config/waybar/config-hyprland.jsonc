@@ -1,0 +1,48 @@
+// -*- mode: jsonc -*-
+// Hyprland 版 waybar：繼承 config.jsonc（niri 版）的所有設定，只覆寫不同的部分。
+// waybar 的 include 規則：本檔的值優先，其餘從 config.jsonc 繼承。
+// 啟動：waybar -c ~/.config/waybar/config-hyprland.jsonc
+{
+    "include": ["~/.config/waybar/config.jsonc"],
+
+    "modules-left": [
+        "hyprland/workspaces",
+        "clock",
+        "cpu",
+        "memory",
+        "disk",
+        "temperature",
+        "hyprland/window"
+    ],
+
+    // Tray moved to the bottom bar (config-hyprland-bottom.jsonc)
+    "modules-right": [
+        "custom/media",
+        "idle_inhibitor",
+        "privacy",
+        "custom/notifications",
+        "custom/clipboard",
+        "backlight",
+        "pulseaudio",
+        "network",
+        "battery"
+    ],
+
+    "hyprland/workspaces": {
+        "format": "[{name}]",
+        "all-outputs": false,
+        "move-to-monitor": true,
+        // 目前開著的 scratchpad（special workspace）也顯示出來，例如 [telegram]
+        "show-special": true,
+        "special-visible-only": true,
+        "sort-by": "number",
+        "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"r-1\" })'",
+        "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"r+1\" })'"
+    },
+
+    "hyprland/window": {
+        "format": "[{}]",
+        "max-length": 56,
+        "separate-outputs": true
+    }
+}

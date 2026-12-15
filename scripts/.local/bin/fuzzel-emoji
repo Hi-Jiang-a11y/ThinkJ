@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Emoji picker: fuzzel (style: ~/.config/fuzzel/fuzzel.ini).
+# Shows "emoji  name", searches name + keywords, then types the emoji into the
+# focused window and leaves it on the clipboard.
+# Emoji list comes from the rofi-emoji package:
+#   emoji \t group \t subgroup \t name \t keywords
+
+list=/usr/share/rofi-emoji/all_emojis.txt
+[ -r "$list" ] || { notify-send "fuzzel-emoji" "missing $list (install rofi-emoji)"; exit 1; }
+
+emoji=$(fuzzel --dmenu --prompt="Emoji  " --placeholder="search…" \
+    --with-nth='{1}  {4}' --match-nth='{4} {5}' --accept-nth=1 \
+    --cache=/dev/null <"$list")
+[ -n "$emoji" ] || exit 0
+
+printf '%s' "$emoji" | wl-copy
+wtype -- "$emoji"

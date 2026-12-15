@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# hypr-scratch NAME CLASS_REGEX
+# Hyprland 版 nscratch：用 special workspace "special:NAME" 當 scratchpad。
+#   - 視窗不存在          → 打開 special:NAME（hyprland.lua 的 on_created_empty 會啟動程式）
+#   - 視窗跑到普通工作區   → 收回 special:NAME（隱藏）
+#   - 視窗在 special:NAME → 顯示/隱藏切換
+set -euo pipefail
+
+name=$1
+class_re=$2
+special="special:$name"
+
+dispatch() { hyprctl dispatch "$1" >/dev/null; }
+toggle()   { dispatch "hl.dsp.workspace.toggle_special(\"$name\")"; }
+
+# 第一個 class 完整匹配的視窗：地址和所在工作區
+read -r addr ws < <(
+    hyprctl clients -j | jq -r --arg re "^(?:$class_re)$" \
+        'first(.[] | select(.class | test($re))) | "\(.address) \(.workspace.name)"'
+) || true
+
+if [[ -z ${addr:-} ]]; then
+    toggle
+elif [[ $ws != "$special" ]]; then
+    dispatch "hl.dsp.window.move({ workspace = \"$special\", follow = false, window = \"address:$addr\" })"
+    # 收回後確保它是浮動的
+    floating=$(hyprctl clients -j | jq -r --arg a "$addr" '.[] | select(.address == $a) | .floating')
+    [[ $floating == false ]] && dispatch "hl.dsp.window.float({ action = \"on\", window = \"address:$addr\" })"
+else
+    toggle
+fi

@@ -181,8 +181,8 @@
         "restart-interval": 5,
         "tooltip": true,
         "tooltip-format": "{text} pending notifications\nLeft click: open notification center\nRight click: clear history",
-        // fuzzel: "/home/Juliet/.local/bin/waybar-notifications show"
-        "on-click": "/home/Juliet/.local/bin/rofi-notifications",
+        // rofi: "/home/Juliet/.local/bin/rofi-notifications"
+        "on-click": "/home/Juliet/.local/bin/waybar-notifications show",
         "on-click-right": "/home/Juliet/.local/bin/waybar-notifications clear"
     },
     "custom/clipboard": {
@@ -191,8 +191,8 @@
         "signal": 8,
         "tooltip": true,
         "tooltip-format": "Clipboard history: {text} entries\nLeft click: pick and copy\nRight click: clear",
-        // fuzzel: "/home/Juliet/.local/bin/waybar-clipboard"
-        "on-click": "/home/Juliet/.local/bin/rofi-clipboard",
+        // rofi: "/home/Juliet/.local/bin/rofi-clipboard"
+        "on-click": "/home/Juliet/.local/bin/waybar-clipboard",
         "on-click-right": "cliphist wipe"
     },
     "custom/media": {
