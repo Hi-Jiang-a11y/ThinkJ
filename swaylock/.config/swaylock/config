@@ -2,7 +2,8 @@
 # Palette matches waybar / swaync / rofi (dark base, rose accent #b9788a).
 
 # ---------- background ----------
-image=/home/Juliet/.local/share/thinkpad_wallpaper.jpg
+# Current wallpaper, kept up to date by ~/.config/hypr/scripts/wallpaper.sh
+image=/home/Juliet/.cache/current-wallpaper
 scaling=fill
 effect-blur=12x3
 effect-vignette=0.5:0.6
