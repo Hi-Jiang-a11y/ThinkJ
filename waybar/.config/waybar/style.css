@@ -201,23 +201,20 @@ window#waybar.empty #window {
     border-radius: 999px;
 }
 
-/* ---------- bottom taskbar (config-hyprland-bottom.jsonc, name "taskbar") ---------- */
-/* Thin bar: smaller text, no transitions (animated padding makes waybar
-   mis-measure the item widths, which clipped the last item) */
-window#waybar.taskbar * {
-    font-size: 12px;
+/* ---------- taskbar: "hyprland/workspaces#taskbar" in the top bar ---------- */
+/* A "#name" instance gets the name as a CSS class: #workspaces.taskbar.
+   These rules are more specific than the generic #workspaces ones above,
+   so the workspace-number pill styling (filled rose) does not leak in. */
+#workspaces.taskbar {
+    padding: 0 4px;
 }
 
-window#waybar.taskbar #workspaces,
-window#waybar.taskbar #group-tray {
-    padding: 0 3px;
-}
-
-/* ">" = only the workspace button itself. Without it this rule also hits the
-   window items (they are buttons too) and zeroed the focused item's padding,
-   which made it overflow. */
-window#waybar.taskbar #workspaces > button,
-window#waybar.taskbar #workspaces > button.active {
+/* ">" = only the workspace button itself, not the window items inside it
+   (they are buttons too; hitting them zeroed the focused item's padding
+   and made it overflow) */
+window#waybar #workspaces.taskbar > button,
+window#waybar #workspaces.taskbar > button.active,
+window#waybar #workspaces.taskbar > button:hover {
     background: transparent;
     box-shadow: none;
     color: #d8d2dc;
@@ -226,23 +223,21 @@ window#waybar.taskbar #workspaces > button.active {
     transition: none;
 }
 
-window#waybar.taskbar #workspaces .taskbar-window {
-    margin: 2px 1px;
+window#waybar #workspaces.taskbar .taskbar-window {
+    margin: 3px 1px;
     padding: 0 6px;
     border: 1px solid transparent;
     border-radius: 999px;
-    color: #958b98;
+    background: transparent;
     transition: none;
 }
 
-window#waybar.taskbar #workspaces .taskbar-window:hover {
+window#waybar #workspaces.taskbar .taskbar-window:hover {
     background: #1f1a21;
-    color: #e7dfe8;
 }
 
 /* Focused window: outlined, not filled */
-window#waybar.taskbar #workspaces .taskbar-window.active {
+window#waybar #workspaces.taskbar .taskbar-window.active {
     background: transparent;
     border-color: #b9788a;
-    color: #e7dfe8;
 }

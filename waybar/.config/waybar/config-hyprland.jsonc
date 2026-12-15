@@ -15,7 +15,9 @@
         "hyprland/window"
     ],
 
-    // Tray moved to the bottom bar (config-hyprland-bottom.jsonc)
+    // Windows of the current workspace (icons), centered
+    "modules-center": ["hyprland/workspaces#taskbar"],
+
     "modules-right": [
         "custom/media",
         "idle_inhibitor",
@@ -25,7 +27,8 @@
         "backlight",
         "pulseaudio",
         "network",
-        "battery"
+        "battery",
+        "group/tray"
     ],
 
     "hyprland/workspaces": {
@@ -38,6 +41,28 @@
         "sort-by": "number",
         "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"r-1\" })'",
         "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"r+1\" })'"
+    },
+
+    // Second instance of the workspaces module in "workspace-taskbar" mode
+    // (see `man 5 waybar-hyprland-workspaces`). Shows only the current workspace.
+    // Left click: focus window, middle click: close window.
+    "hyprland/workspaces#taskbar": {
+        "active-only": true,
+        "all-outputs": false,
+        "show-special": true,
+        "special-visible-only": true,
+        // The taskbar is drawn where {windows} appears, and windows are only
+        // tracked when window-rewrite is defined (its values are unused in
+        // taskbar mode). Without both, the module stays empty.
+        "format": "{windows}",
+        "window-rewrite": { "class<.*>": "{class}" },
+        "workspace-taskbar": {
+            "enable": true,
+            "update-active-window": true,
+            "format": "{icon}",
+            "icon-size": 16,
+            "on-click-window": "sh -c 'a={address}; a=0x${a#0x}; if [ {button} = 2 ]; then hyprctl dispatch \"hl.dsp.window.close({ window = \\\"address:$a\\\" })\"; else hyprctl dispatch \"hl.dsp.focus({ window = \\\"address:$a\\\" })\"; fi'"
+        }
     },
 
     "hyprland/window": {
