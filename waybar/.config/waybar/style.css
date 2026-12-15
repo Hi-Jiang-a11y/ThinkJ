@@ -228,7 +228,7 @@ window#waybar.taskbar #workspaces > button.active {
 
 window#waybar.taskbar #workspaces .taskbar-window {
     margin: 2px 1px;
-    padding: 0 8px;
+    padding: 0 6px;
     border: 1px solid transparent;
     border-radius: 999px;
     color: #958b98;
