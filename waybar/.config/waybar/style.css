@@ -205,8 +205,13 @@ window#waybar.empty #window {
 /* A "#name" instance gets the name as a CSS class: #workspaces.taskbar.
    These rules are more specific than the generic #workspaces ones above,
    so the workspace-number pill styling (filled rose) does not leak in. */
-#workspaces.taskbar {
-    padding: 0 4px;
+/* The pill is drawn on the inner workspace button, not on this container:
+   GTK CSS cannot style a parent by whether it is empty, but the button gets
+   the "empty" class when the workspace has no windows (see below). */
+window#waybar #workspaces.taskbar {
+    background: transparent;
+    border: none;
+    padding: 0;
 }
 
 /* ">" = only the workspace button itself, not the window items inside it
@@ -215,12 +220,22 @@ window#waybar.empty #window {
 window#waybar #workspaces.taskbar > button,
 window#waybar #workspaces.taskbar > button.active,
 window#waybar #workspaces.taskbar > button:hover {
-    background: transparent;
+    background: rgba(21, 18, 23, 0.92);
+    border: 1px solid #2b252d;
+    border-radius: 999px;
     box-shadow: none;
     color: #d8d2dc;
-    padding: 0;
+    padding: 0 4px;
     margin: 0;
     transition: none;
+}
+
+/* No windows on this workspace: draw nothing at all */
+window#waybar #workspaces.taskbar > button.empty {
+    background: transparent;
+    border-color: transparent;
+    padding: 0;
+    min-width: 0;
 }
 
 window#waybar #workspaces.taskbar .taskbar-window {
