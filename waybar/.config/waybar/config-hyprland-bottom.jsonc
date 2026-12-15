@@ -32,7 +32,7 @@
         "workspace-taskbar": {
             "enable": true,
             "update-active-window": true,
-            "format": "{icon} {title:.24}",
+            "format": "{icon}",  // icons only
             "icon-size": 16,
             "on-click-window": "sh -c 'a={address}; a=0x${a#0x}; if [ {button} = 2 ]; then hyprctl dispatch \"hl.dsp.window.close({ window = \\\"address:$a\\\" })\"; else hyprctl dispatch \"hl.dsp.focus({ window = \\\"address:$a\\\" })\"; fi'"
         }
