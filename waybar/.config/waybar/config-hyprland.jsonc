@@ -11,8 +11,8 @@
         "cpu",
         "memory",
         "disk",
-        "temperature",
-        "hyprland/window"
+        "temperature"
+        // hyprland/window (focused window title) removed: the taskbar shows the windows
     ],
 
     // Windows of the current workspace (icons), centered
