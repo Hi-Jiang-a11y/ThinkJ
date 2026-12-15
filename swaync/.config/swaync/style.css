@@ -1,0 +1,191 @@
+/*
+ * swaync theme
+ * swaync loads the stock stylesheet (/etc/xdg/swaync/style.css) first and
+ * this file on top of it, so only colors / spacing are overridden here. Palette matches waybar (dark base, rose accent #b9788a).
+ */
+/* ---------- palette (CSS variables used by the stock stylesheet) ---------- */
+:root {
+  --cc-bg: rgba(11, 11, 13, 0.92);
+  --noti-border-color: #2b252d;
+  --noti-bg: 21, 18, 23;
+  --noti-bg-alpha: 0.96;
+  --noti-bg-darker: #0f0d10;
+  --noti-bg-hover: #1f1a21;
+  --noti-bg-focus: rgba(185, 120, 138, 0.18);
+  --noti-close-bg: #2b252d;
+  --noti-close-bg-hover: #b9788a;
+  --text-color: #e7dfe8;
+  --text-color-disabled: #958b98;
+  --bg-selected: #b9788a;
+  --border-radius: 10px;
+  --font-size-body: 13px;
+  --font-size-summary: 14px;
+  --notification-icon-size: 48px;
+}
+
+/* Fallback named colors (older parts of the stock stylesheet) */
+@define-color cc-bg rgba(11, 11, 13, 0.92);
+@define-color noti-border-color #2b252d;
+@define-color noti-bg rgba(21, 18, 23, 0.96);
+@define-color noti-bg-opaque #151217;
+@define-color noti-bg-darker #0f0d10;
+@define-color noti-bg-hover #1f1a21;
+@define-color noti-bg-hover-opaque #1f1a21;
+@define-color noti-bg-focus rgba(185, 120, 138, 0.18);
+@define-color noti-close-bg #2b252d;
+@define-color noti-close-bg-hover #b9788a;
+@define-color text-color #e7dfe8;
+@define-color text-color-disabled #958b98;
+@define-color bg-selected #b9788a;
+
+* {
+  font-family: "JetBrainsMono Nerd Font", "Noto Sans CJK TC", sans-serif;
+}
+
+/* ---------- popups ---------- */
+.floating-notifications .notification {
+  border: 1px solid #2b252d;
+}
+
+/* Rose bar on the left edge of every notification */
+.notification-row .notification-background .notification {
+  border-left: 3px solid #b9788a;
+}
+
+.notification-row .notification-background .notification.low {
+  border-left-color: #958b98;
+}
+
+.notification-row .notification-background .notification.critical {
+  border-left-color: #ff6b8a;
+  background: #2b151e;
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content .text-box .summary {
+  color: #e7dfe8;
+  font-weight: 700;
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content .text-box .time {
+  color: #958b98;
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content .text-box .body {
+  color: #d8d2dc;
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content progressbar progress {
+  background: #b9788a;
+}
+
+/* ---------- control center ---------- */
+.control-center {
+  background: #0b0b0d;
+  border: 1px solid #2b252d;
+  border-radius: 12px;
+}
+
+.widget {
+  margin: 6px 10px;
+}
+
+.widget-title > label {
+  font-size: 16px;
+  font-weight: 800;
+  color: #e7dfe8;
+}
+
+.widget-title > button,
+.widget-buttons-grid flowboxchild > button {
+  background: #151217;
+  color: #d8d2dc;
+  border: 1px solid #2b252d;
+  border-radius: 8px;
+  padding: 4px 10px;
+}
+
+.widget-title > button:hover,
+.widget-buttons-grid flowboxchild > button:hover {
+  background: #1f1a21;
+  border-color: #b9788a;
+}
+
+.widget-buttons-grid flowboxchild > button.toggle:checked {
+  background: #b9788a;
+  color: #0b0b0d;
+  border-color: #b9788a;
+}
+
+.widget-dnd label {
+  color: #d8d2dc;
+}
+
+.widget-dnd switch {
+  background: #2b252d;
+  border-radius: 999px;
+}
+
+.widget-dnd switch:checked {
+  background: #b9788a;
+}
+
+.widget-dnd switch slider {
+  background: #e7dfe8;
+  border-radius: 999px;
+}
+
+/* Sliders (volume / backlight) */
+.widget-volume,
+.widget-backlight {
+  background: #151217;
+  border: 1px solid #2b252d;
+  border-radius: 10px;
+  padding: 4px 10px;
+}
+
+.widget-volume label,
+.widget-backlight label {
+  color: #b9788a;
+  font-size: 16px;
+  margin-right: 6px;
+}
+
+.widget-volume trough,
+.widget-backlight trough {
+  background: #2b252d;
+  border-radius: 999px;
+  min-height: 6px;
+}
+
+.widget-volume highlight,
+.widget-backlight highlight {
+  background: #b9788a;
+  border-radius: 999px;
+}
+
+.widget-volume slider,
+.widget-backlight slider {
+  background: #e7dfe8;
+  min-width: 12px;
+  min-height: 12px;
+  border-radius: 999px;
+  box-shadow: none;
+}
+
+/* Media player */
+.widget-mpris .widget-mpris-player {
+  border: 1px solid #2b252d;
+  border-radius: 10px;
+}
+
+.control-center .control-center-list-placeholder {
+  color: #958b98;
+}
+
+/* Groups: no extra rectangle behind stacked notifications */
+.notification-group,
+.notification-group.low,
+.notification-group.normal,
+.notification-group.critical {
+  background: transparent;
+}
