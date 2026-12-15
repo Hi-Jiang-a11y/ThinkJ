@@ -29,7 +29,7 @@
     ],
 
     "hyprland/workspaces": {
-        "format": "[{name}]",
+        "format": "{name}",
         "all-outputs": false,
         "move-to-monitor": true,
         // 目前開著的 scratchpad（special workspace）也顯示出來，例如 [telegram]
@@ -41,7 +41,7 @@
     },
 
     "hyprland/window": {
-        "format": "[{}]",
+        "format": "{}",
         "max-length": 56,
         "separate-outputs": true
     }
