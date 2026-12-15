@@ -202,23 +202,37 @@ window#waybar.empty #window {
 }
 
 /* ---------- bottom taskbar (config-hyprland-bottom.jsonc, name "taskbar") ---------- */
-window#waybar.taskbar #workspaces {
-    padding: 0 4px;
+/* Thin bar: smaller text, no transitions (animated padding makes waybar
+   mis-measure the item widths, which clipped the last item) */
+window#waybar.taskbar * {
+    font-size: 12px;
 }
 
-window#waybar.taskbar #workspaces button,
-window#waybar.taskbar #workspaces button.active {
+window#waybar.taskbar #workspaces,
+window#waybar.taskbar #group-tray {
+    padding: 0 3px;
+}
+
+/* ">" = only the workspace button itself. Without it this rule also hits the
+   window items (they are buttons too) and zeroed the focused item's padding,
+   which made it overflow. */
+window#waybar.taskbar #workspaces > button,
+window#waybar.taskbar #workspaces > button.active {
     background: transparent;
+    box-shadow: none;
     color: #d8d2dc;
     padding: 0;
     margin: 0;
+    transition: none;
 }
 
 window#waybar.taskbar #workspaces .taskbar-window {
-    margin: 3px 2px;
-    padding: 0 10px;
+    margin: 2px 1px;
+    padding: 0 8px;
+    border: 1px solid transparent;
     border-radius: 999px;
     color: #958b98;
+    transition: none;
 }
 
 window#waybar.taskbar #workspaces .taskbar-window:hover {
@@ -226,7 +240,9 @@ window#waybar.taskbar #workspaces .taskbar-window:hover {
     color: #e7dfe8;
 }
 
+/* Focused window: outlined, not filled */
 window#waybar.taskbar #workspaces .taskbar-window.active {
-    color: #0b0b0d;
-    background: #b9788a;
+    background: transparent;
+    border-color: #b9788a;
+    color: #e7dfe8;
 }

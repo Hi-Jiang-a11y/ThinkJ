@@ -1,37 +1,62 @@
-indicator
-show-failed-attempts
+# swaylock-effects: blurred wallpaper + clock inside a rose ring.
+# Palette matches waybar / swaync / rofi (dark base, rose accent #b9788a).
 
-ignore-empty-password
-
+# ---------- background ----------
 image=/home/Juliet/.local/share/thinkpad_wallpaper.jpg
 scaling=fill
-fade-in=0.2
+effect-blur=12x3
+effect-vignette=0.5:0.6
+fade-in=0.3
 
+# ---------- behaviour ----------
+ignore-empty-password
+show-failed-attempts
+indicator-caps-lock
+show-keyboard-layout
+
+# ---------- indicator: always visible, clock in the middle ----------
+indicator
+indicator-idle-visible
 clock
+timestr=%H:%M
+datestr=%a, %b %d
+font=JetBrainsMono Nerd Font
+font-size=28
+indicator-radius=110
+indicator-thickness=6
 
-indicator-radius=120
-indicator-thickness=8
-
-ring-color=ffffffff
-ring-clear-color=dddddddd
-ring-ver-color=80ed99cc
-ring-wrong-color=ff4d6dcc
-
-key-hl-color=000000ff
-bs-hl-color=ff4d6dcc
-
-inside-color=1e1e2ecc
-inside-clear-color=1e1e2ecc
-inside-ver-color=1e1e2ecc
-inside-wrong-color=1e1e2ecc
-
+# ---------- colors (rrggbbaa) ----------
+# idle / typing
+ring-color=b9788aff
+inside-color=0b0b0dcc
+text-color=e7dfe8ff
+key-hl-color=e7dfe8ff
+bs-hl-color=958b98ff
 line-color=00000000
 separator-color=00000000
 
-text-color=e0e0e0ff
-text-clear-color=e0e0e0ff
-text-ver-color=80ed99ff
-text-wrong-color=ff4d6dff
+# cleared input
+ring-clear-color=958b98ff
+inside-clear-color=0b0b0dcc
+text-clear-color=958b98ff
 
-layout-bg-color=00000000
-layout-text-color=cfd8dcff
+# verifying
+ring-ver-color=d8d2dcff
+inside-ver-color=151217dd
+text-ver-color=d8d2dcff
+
+# wrong password
+ring-wrong-color=ff6b8aff
+inside-wrong-color=2b151edd
+text-wrong-color=ff6b8aff
+
+# caps lock on
+ring-caps-lock-color=ffb6c1ff
+inside-caps-lock-color=0b0b0dcc
+text-caps-lock-color=ffb6c1ff
+text-caps-lock=CAPS
+
+# keyboard layout label
+layout-bg-color=151217cc
+layout-border-color=2b252dff
+layout-text-color=d8d2dcff
