@@ -190,3 +190,15 @@ tooltip label {
     -gtk-icon-effect: highlight;
     background: #6b2338;
 }
+
+/* Bottom taskbar (config-hyprland-bottom.jsonc, name "taskbar") */
+window#waybar.taskbar #workspaces .taskbar-window {
+    margin: 2px 2px;
+    padding: 0 6px;
+    color: #958b98;
+}
+
+window#waybar.taskbar #workspaces .taskbar-window.active {
+    color: #e7dfe8;
+    box-shadow: inset 0 -2px #b9788a;
+}
