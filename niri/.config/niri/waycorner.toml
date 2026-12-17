@@ -1,0 +1,11 @@
+# waycorner hot corners for niri (https://github.com/AndreasBackx/waycorner)
+# Started by niri: spawn-at-startup "waycorner" "-c" "~/.config/niri/waycorner.toml".
+# Separate from ~/.config/waycorner/config.toml, which is for Hyprland.
+# niri's own hot corner (top-left) still opens the overview.
+
+# Top-right corner opens the swaync notification center (Esc / click outside closes).
+[notifications]
+enter_command = ["swaync-client", "-op", "-sw"]
+locations = ["top_right"]
+size = 10         # corner area in px
+timeout_ms = 150  # cursor must rest this long first, so flicking past doesn't trigger it
