@@ -114,7 +114,8 @@ output "eDP-1" {
 // {{{ layout
 layout {
     // Hyprland branch: gaps_in 1 (= 2px between windows); niri has one value for all gaps.
-    gaps 2
+    // Was 2 (Hyprland branch); 6 gives the rounded corners and shadows room to breathe.
+    gaps 6
     // When to center a column when changing focus, options are:
     // - "never", default behavior, focusing an off-screen column will keep at the left
     //   or right edge of the screen.
@@ -202,7 +203,8 @@ layout {
         active-color "#cdcdcd"
         // Rose gradient matching waybar / fuzzel / rofi; overrides active-color above.
         active-gradient from="#ff6b8a" to="#b9788a" angle=45
-        inactive-color "#505050"
+        // Plum-grey from waybar's pill border, quieter than neutral grey #505050.
+        inactive-color "#2b252d"
 
         // Color of the border around windows that request your attention.
         urgent-color "#9b0000"
@@ -291,6 +293,15 @@ overview {
     zoom 0.5
     // Only visible where the wallpaper doesn't cover (e.g. if awww isn't running).
     backdrop-color "#0b0b0d"
+}
+
+// Lighter background blur (defaults: passes 3, offset 3, saturation 1.5):
+// the wallpaper/windows behind stay recognisable instead of a smear.
+blur {
+    passes 2
+    offset 2
+    noise 0.02
+    saturation 1.2
 }
 
 // Wallpaper lives in the overview backdrop: it shows behind the zoomed-out
@@ -524,6 +535,18 @@ window-rule {
     match app-id="^kitty$" is-floating=true
     background-effect {
         xray false
+    }
+}
+
+// Floating windows sit above the tiles: give them a deeper, softer shadow so they
+// read as lifted. Tiled windows keep the tight shadow from layout {}.
+window-rule {
+    match is-floating=true
+    shadow {
+        softness 30
+        spread 4
+        offset x=0 y=8
+        color "#000000b0"
     }
 }
 

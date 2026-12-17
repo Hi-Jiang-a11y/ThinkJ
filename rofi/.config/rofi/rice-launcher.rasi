@@ -14,13 +14,13 @@ configuration {
 }
 
 * {
-    base:     #0b0b0d;
-    surface:  #151217;
-    hover:    #1f1a21;
-    border:   #2b252d;
+    base:     #281822e0;
+    surface:  #402836b8;
+    hover:    #5a384ac0;
+    border:   #b9788a59;
     text:     #e7dfe8;
     subtext:  #d8d2dc;
-    muted:    #958b98;
+    muted:    #b3a0ab;
     accent:   #b9788a;
 
     font:             "JetBrainsMono Nerd Font 12";
