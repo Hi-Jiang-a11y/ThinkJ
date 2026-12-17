@@ -353,7 +353,7 @@ spawn-sh-at-startup "wl-paste --type image --watch sh -c 'cliphist store && pkil
 // spawn-at-startup "nirimap"
 
 // Set wallpaper
-// awww restores the last wallpaper by itself; change it with Mod+Alt+W.
+// awww restores the last wallpaper by itself; change it with Mod+W.
 spawn-at-startup "awww-daemon"
 // spawn-sh-at-startup "swaybg -i ~/.local/share/thinkpad_wallpaper.jpg -m fill"
 
@@ -608,7 +608,7 @@ binds {
     Mod+Shift+Slash { show-hotkey-overlay; }
 
     // Suggested binds for running programs: terminal, app launcher, screen locker.
-    Mod+N { spawn "thunar"; }
+    Mod+E { spawn "thunar"; }
     Mod+M { spawn "kitty" "--app-id" "temp-terminal" "--hold" "--execute" "lf"; }
     Mod+T { spawn "kitty"; }
     Mod+Shift+T hotkey-overlay-title="Open a Floating Temporary Terminal" {
@@ -624,8 +624,8 @@ binds {
     // fuzzel: Mod+D hotkey-overlay-title="Launch an Application: fuzzel" { spawn "fuzzel"; }
     // rofi launcher (bottom bar, ~/.config/rofi): spawn "rofi" "-show" "drun";
     // Wallpaper (awww, ~/media/pics/wallpapers): thumbnail picker / random.
-    // Mod+W and Mod+Shift+W are taken by column width / window height.
-    Mod+Alt+W hotkey-overlay-title="Pick Wallpaper: awww" { spawn "wallpaper"; }
+    // Mod+Shift+W is taken by window height, so random stays on Mod+Alt+Shift+W.
+    Mod+W hotkey-overlay-title="Pick Wallpaper: awww" { spawn "wallpaper"; }
     Mod+Alt+Shift+W hotkey-overlay-title="Random Wallpaper: awww" { spawn "wallpaper" "random"; }
     // Calculator: rofi-calc (libqalculate). Enter copies the result to the clipboard.
     Mod+Shift+D hotkey-overlay-title="Calculator: rofi-calc" {
@@ -750,9 +750,13 @@ binds {
     Mod+Shift+U         { move-workspace-down; }
     Mod+Shift+I         { move-workspace-up; }
 
-    Mod+Shift+V hotkey-overlay-title="Clipboard History" {
-        spawn "/home/Juliet/.local/bin/waybar-clipboard";
-        // rofi: spawn "/home/Juliet/.local/bin/rofi-clipboard";
+    // Clipboard history (cliphist) in the rofi launcher style, as on the Hyprland branch:
+    // same theme as Mod+D without the tabs. Lines are "<id>\t<content>": only the
+    // content is shown, the whole line goes back to cliphist. Nothing is copied on Esc.
+    Mod+Shift+V hotkey-overlay-title="Clipboard History: rofi" {
+        spawn-sh r#"sel=$(cliphist list | rofi -dmenu -i -no-show-icons -theme rice-launcher -theme-str 'mainbox { children: [ inputbar, listview ]; } entry { placeholder: "Search clipboard…"; } window { width: 640px; }' -display-columns 2 -display-column-separator '\t') && [ -n "$sel" ] && printf '%s' "$sel" | cliphist decode | wl-copy"#;
+        // fuzzel: spawn "/home/Juliet/.local/bin/waybar-clipboard";
+        // rofi (pink-list): spawn "/home/Juliet/.local/bin/rofi-clipboard";
     }
     // You can bind mouse wheel scroll ticks using the following syntax.
     // These binds will change direction based on the natural-scroll setting.
@@ -852,9 +856,8 @@ binds {
     Mod+Shift+MouseRight { toggle-window-floating; }
     Mod+P { switch-focus-between-floating-and-tiling; }
 
-    Mod+W       { set-column-width "33.333%"; }
-    Mod+E       { set-column-width "50%"; }
-    Mod+R       { set-column-width "66.667%"; }
+    // Column widths 33/50/66%: use Mod+Space (preset cycle) or Mod+Minus/Equal.
+    // Mod+W is the wallpaper picker, Mod+E opens thunar.
     Mod+Shift+W { set-window-height "33.333%"; }
     Mod+Shift+E { set-window-height "50%"; }
     Mod+Shift+R { set-window-height "66.667%"; }
