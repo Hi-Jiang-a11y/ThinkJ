@@ -17,11 +17,13 @@
         "cpu",
         "memory",
         "disk",
-        "temperature",
-        "niri/window"
+        "temperature"
+        // "niri/window" (focused window title) removed: the taskbar shows the windows
     ],
+    // Icons of the windows on the current workspace, centered
+    "modules-center": ["niri/workspaces#taskbar"],
     "modules-right": [
-        "custom/media",
+        // "custom/media" removed (its definition below is kept, unused)
         "idle_inhibitor",
         "privacy",
         "custom/notifications",
@@ -33,6 +35,20 @@
         "group/tray"
     ],
 
+    // Second instance of niri/workspaces in taskbar mode (man 5 waybar-niri-workspaces):
+    // only the current workspace, one icon per window. No label, just the icons.
+    "niri/workspaces#taskbar": {
+        "current-only": true,
+        "format": "",
+        // The icons sit inside the workspace button, whose own click (FocusWorkspace,
+        // pointless here: it's always the current one) swallowed clicks on the icons.
+        // With it off, left click on an icon focuses that window, middle click closes it.
+        "disable-click": true,
+        "workspace-taskbar": {
+            "enable": true,
+            "icon-size": 16
+        }
+    },
     "niri/workspaces": {
         "current-only": false,
         "format": "{index}"

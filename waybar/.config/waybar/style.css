@@ -257,3 +257,35 @@ window#waybar #workspaces.taskbar .taskbar-window.active {
     background: transparent;
     border-color: #b9788a;
 }
+
+/* ---------- taskbar: "niri/workspaces#taskbar" (niri) ---------- */
+/* Same look as the Hyprland taskbar above. The container / pill / empty rules above
+   already match (#workspaces.taskbar > button); niri marks the workspace button
+   "focused" rather than "active", and its window icons are .niri-taskbar-btn. */
+window#waybar #workspaces.taskbar > button.focused {
+    background: rgba(52, 32, 44, 0.75);
+    border: 1px solid rgba(185, 120, 138, 0.35);
+    color: #d8d2dc;
+    box-shadow: none;
+}
+
+window#waybar #workspaces.taskbar .niri-taskbar-btn {
+    margin: 3px 1px;
+    padding: 0 6px;
+    min-width: 0;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background: transparent;
+    box-shadow: none;
+    transition: none;
+}
+
+window#waybar #workspaces.taskbar .niri-taskbar-btn:hover {
+    background: rgba(96, 60, 79, 0.75);
+}
+
+/* Focused window: outlined, not filled */
+window#waybar #workspaces.taskbar .niri-taskbar-btn.focused {
+    background: transparent;
+    border-color: #b9788a;
+}
