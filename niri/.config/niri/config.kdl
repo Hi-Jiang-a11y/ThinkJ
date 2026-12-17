@@ -668,7 +668,9 @@ binds {
         // dunst: spawn "/home/Juliet/.local/bin/waybar-notifications" "show";
         // rofi: spawn "/home/Juliet/.local/bin/rofi-notifications";
     }
-    Mod+Alt+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"; }
+    // hyprlock (~/.config/hypr/hyprlock.conf). Emergency unlock from a TTY: pkill -USR1 hyprlock
+    Mod+Alt+L hotkey-overlay-title="Lock the Screen: hyprlock" { spawn "hyprlock"; }
+    // swaylock: Mod+Alt+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"; }
 
     // Use spawn-sh to run a shell command. Do this if you need pipes, multiple commands, etc.
     // Note: the entire command goes as a single argument. It's passed verbatim to `sh -c`.
