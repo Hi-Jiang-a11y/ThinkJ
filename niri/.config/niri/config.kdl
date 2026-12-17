@@ -716,6 +716,8 @@ binds {
 
     // Move the focused window between the floating and the tiling layout.
     Mod+Shift+P       { toggle-window-floating; }
+    // Mouse: Mod+Shift+RMB toggles floating; plain Mod+RMB keeps the built-in resize drag.
+    Mod+Shift+MouseRight { toggle-window-floating; }
     Mod+P { switch-focus-between-floating-and-tiling; }
 
     Mod+W       { set-column-width "33.333%"; }
