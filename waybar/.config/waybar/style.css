@@ -1,20 +1,30 @@
+/*
+ * waybar theme: floating bar, each module is a rounded "pill".
+ * Palette (same as before):
+ *   base #0b0b0d  surface #151217  border #2b252d
+ *   text #e7dfe8  subtext #d8d2dc  muted #958b98
+ *   accent #b9788a  red #ff6b8a  red-bg #2b151e
+ */
+
 * {
     border: none;
     border-radius: 0;
     min-height: 0;
     font-family: "JetBrainsMono Nerd Font", "Noto Sans CJK TC";
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 600;
 }
 
+/* Bar itself is transparent; the pills carry the background */
 window#waybar {
-    background: #0b0b0d;
+    background: transparent;
     color: #e7dfe8;
 }
 
 tooltip {
     background: #151217;
     border: 1px solid #b9788a;
+    border-radius: 8px;
     color: #e7dfe8;
 }
 
@@ -22,68 +32,78 @@ tooltip label {
     padding: 5px 7px;
 }
 
+/* ---------- pills ---------- */
+#workspaces,
+#clock,
+#cpu,
+#memory,
+#disk,
+#temperature,
+#window,
+#custom-media,
+#idle_inhibitor,
+#privacy,
+#custom-notifications,
+#custom-clipboard,
+#backlight,
+#pulseaudio,
+#network,
+#battery,
+#group-tray {
+    background: rgba(21, 18, 23, 0.92);
+    border: 1px solid #2b252d;
+    border-radius: 999px;
+    padding: 0 12px;
+    margin: 0;
+    color: #d8d2dc;
+}
+
+/* Hide the pill when the module has nothing to show */
+#window.empty,
+#custom-media.empty-text,
+window#waybar.empty #window {
+    background: transparent;
+    border-color: transparent;
+    padding: 0;
+}
+
+/* ---------- workspaces ---------- */
 #workspaces {
-    padding: 0 2px;
+    padding: 0 4px;
 }
 
 #workspaces button {
     min-width: 0;
-    margin: 2px 0;
-    padding: 0 2px;
+    margin: 3px 1px;
+    padding: 0 9px;
+    border-radius: 999px;
     color: #958b98;
     background: transparent;
+    transition: all 0.2s ease;
 }
 
 #workspaces button:hover {
-    color: #d8d2dc;
-    background: transparent;
+    color: #e7dfe8;
+    background: #1f1a21;
+    box-shadow: none;
 }
 
 #workspaces button.focused,
 #workspaces button.active {
-    color: #d8d2dc;
-    background: transparent;
+    color: #0b0b0d;
+    background: #b9788a;
     box-shadow: none;
-}
-
-#workspaces button.focused label,
-#workspaces button.active label {
-    font-weight: 800;
 }
 
 #workspaces button.urgent {
     color: #fff0f5;
     background: #6b2338;
-    box-shadow: inset 0 -1px #ff6b8a;
 }
 
-#clock,
-#custom-window-or-media,
-#cpu,
-#memory,
-#temperature,
-#disk,
-#backlight,
-#pulseaudio,
-#network,
-#idle_inhibitor,
-#battery,
-#privacy,
-#custom-notifications,
-#custom-updates,
-#custom-clipboard,
-#custom-tray-toggle,
-#tray {
-    padding: 0 2px;
-}
-
+/* ---------- individual modules ---------- */
 #clock {
-    color: #d8d2dc;
-}
-
-#backlight,
-#battery {
-    padding: 0 2px;
+    color: #e7dfe8;
+    font-weight: 800;
 }
 
 #window {
@@ -92,43 +112,17 @@ tooltip label {
 }
 
 #custom-media {
-    color: #d8d2dc;
+    color: #b9788a;
 }
 
-#custom-window-or-media {
-    color: #958b98;
-    font-size: 12px;
-}
-
-#cpu,
-#memory,
-#temperature,
-#disk,
-#backlight,
-#pulseaudio,
-#network,
-#battery {
-    color: #d8d2dc;
-}
-
-#custom-updates,
-#custom-notifications,
-#custom-clipboard {
-    color: #d8d2dc;
-}
-
-#pulseaudio.muted,
-#network.disconnected {
-    color: #d8d2dc;
-}
-
-#idle_inhibitor {
-    color: #d8d2dc;
+#custom-notifications {
+    font-size: 15px;
 }
 
 #idle_inhibitor.activated {
-    color: #d8d2dc;
-    background: transparent;
+    color: #0b0b0d;
+    background: #b9788a;
+    border-color: #b9788a;
 }
 
 #privacy,
@@ -140,9 +134,19 @@ tooltip label {
     padding: 0 3px;
 }
 
+#pulseaudio.muted,
+#network.disconnected {
+    color: #958b98;
+}
+
 #temperature.critical,
 #battery.warning:not(.charging) {
     color: #ffb6c1;
+}
+
+#battery.charging,
+#battery.plugged {
+    color: #b9788a;
 }
 
 @keyframes blink {
@@ -155,6 +159,7 @@ tooltip label {
 #battery.critical:not(.charging) {
     color: #ff6b8a;
     background: #2b151e;
+    border-color: #6b2338;
     animation-name: blink;
     animation-duration: 0.9s;
     animation-timing-function: steps(2);
@@ -162,24 +167,28 @@ tooltip label {
     animation-direction: alternate;
 }
 
-#tray {
-    padding: 0 0px;
-    border: none;
+/* ---------- tray (drawer group) ---------- */
+#group-tray {
+    padding: 0 6px;
 }
 
-#group-tray,
 #group-tray > .tray-hidden,
-#group-tray > .tray-hidden #tray {
+#group-tray > .tray-hidden #tray,
+#tray {
     margin: 0;
     padding: 0;
     border: none;
+    background: transparent;
+}
+
+#tray {
+    padding-left: 4px;
 }
 
 #custom-tray-toggle {
     color: #d8d2dc;
-    padding: 0 3px;
-    border-left: 1px solid #2b252d;
-    border-right: 1px solid #2b252d;
+    padding: 0 4px;
+    background: transparent;
 }
 
 #tray > .passive {
@@ -189,16 +198,61 @@ tooltip label {
 #tray > .needs-attention {
     -gtk-icon-effect: highlight;
     background: #6b2338;
+    border-radius: 999px;
 }
 
-/* Bottom taskbar (config-hyprland-bottom.jsonc, name "taskbar") */
-window#waybar.taskbar #workspaces .taskbar-window {
-    margin: 2px 2px;
+/* ---------- taskbar: "hyprland/workspaces#taskbar" in the top bar ---------- */
+/* A "#name" instance gets the name as a CSS class: #workspaces.taskbar.
+   These rules are more specific than the generic #workspaces ones above,
+   so the workspace-number pill styling (filled rose) does not leak in. */
+/* The pill is drawn on the inner workspace button, not on this container:
+   GTK CSS cannot style a parent by whether it is empty, but the button gets
+   the "empty" class when the workspace has no windows (see below). */
+window#waybar #workspaces.taskbar {
+    background: transparent;
+    border: none;
+    padding: 0;
+}
+
+/* ">" = only the workspace button itself, not the window items inside it
+   (they are buttons too; hitting them zeroed the focused item's padding
+   and made it overflow) */
+window#waybar #workspaces.taskbar > button,
+window#waybar #workspaces.taskbar > button.active,
+window#waybar #workspaces.taskbar > button:hover {
+    background: rgba(21, 18, 23, 0.92);
+    border: 1px solid #2b252d;
+    border-radius: 999px;
+    box-shadow: none;
+    color: #d8d2dc;
+    padding: 0 4px;
+    margin: 0;
+    transition: none;
+}
+
+/* No windows on this workspace: draw nothing at all */
+window#waybar #workspaces.taskbar > button.empty {
+    background: transparent;
+    border-color: transparent;
+    padding: 0;
+    min-width: 0;
+}
+
+window#waybar #workspaces.taskbar .taskbar-window {
+    margin: 3px 1px;
     padding: 0 6px;
-    color: #958b98;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background: transparent;
+    transition: none;
 }
 
-window#waybar.taskbar #workspaces .taskbar-window.active {
-    color: #e7dfe8;
-    box-shadow: inset 0 -2px #b9788a;
+window#waybar #workspaces.taskbar .taskbar-window:hover {
+    background: #1f1a21;
+}
+
+/* Focused window: outlined, not filled */
+window#waybar #workspaces.taskbar .taskbar-window.active {
+    background: transparent;
+    border-color: #b9788a;
 }
