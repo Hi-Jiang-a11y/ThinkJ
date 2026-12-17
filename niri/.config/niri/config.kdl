@@ -343,7 +343,8 @@ spawn-at-startup "swaync"
 
 // Lock after 5 minutes of inactivity, turn displays off after 8 minutes,
 // and always lock before the system suspends.
-spawn-at-startup "swayidle" "-w" "timeout" "300" "swaylock -f" "timeout" "480" "niri msg action power-off-monitors" "resume" "niri msg action power-on-monitors" "before-sleep" "swaylock -f"
+// `pidof hyprlock ||` avoids starting a second one when already locked.
+spawn-at-startup "swayidle" "-w" "timeout" "300" "pidof hyprlock || hyprlock &" "timeout" "480" "niri msg action power-off-monitors" "resume" "niri msg action power-on-monitors" "before-sleep" "pidof hyprlock || { hyprlock & sleep 1; }"
 
 // Polkit authentication agent (password prompts for GUI apps needing root)
 spawn-at-startup "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"
@@ -788,6 +789,13 @@ binds {
     // Clipboard history (cliphist) in the rofi launcher style, as on the Hyprland branch:
     // same theme as Mod+D without the tabs. Lines are "<id>\t<content>": only the
     // content is shown, the whole line goes back to cliphist. Nothing is copied on Esc.
+    // Reload waybar. Workaround: after a workspace switch the taskbar icons stop
+    // taking clicks (waybar 0.16 niri/workspaces current-only + workspace-taskbar:
+    // the re-shown workspace GtkButton's event window ends up above the icon buttons).
+    // Remove once fixed upstream.
+    Mod+Shift+B hotkey-overlay-title="Reload Waybar (taskbar click workaround)" {
+        spawn "pkill" "-SIGUSR2" "-x" "waybar";
+    }
     Mod+Shift+V hotkey-overlay-title="Clipboard History: rofi" {
         spawn-sh r#"sel=$(cliphist list | rofi -dmenu -i -no-show-icons -theme rice-launcher -theme-str 'mainbox { children: [ inputbar, listview ]; } entry { placeholder: "Search clipboard…"; } window { width: 640px; }' -display-columns 2 -display-column-separator '\t') && [ -n "$sel" ] && printf '%s' "$sel" | cliphist decode | wl-copy"#;
         // fuzzel: spawn "/home/Juliet/.local/bin/waybar-clipboard";
