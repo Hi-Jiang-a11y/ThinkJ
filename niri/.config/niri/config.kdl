@@ -125,6 +125,9 @@ layout {
 
     // A lone column on a workspace sits in the middle instead of hugging the left edge.
     always-center-single-column
+
+    // Transparent workspaces so the backdrop wallpaper (layer-rule below) shows through.
+    background-color "transparent"
     // You can customize the widths that "switch-preset-column-width" (Mod+R) toggles between.
     preset-column-widths {
         // Proportion sets the width as a fraction of the output width, taking gaps into account.
@@ -286,7 +289,16 @@ layout {
 // Overview (Mod+O / top-left hot corner): backdrop matches the waybar/wallpaper black.
 overview {
     zoom 0.5
+    // Only visible where the wallpaper doesn't cover (e.g. if awww isn't running).
     backdrop-color "#0b0b0d"
+}
+
+// Wallpaper lives in the overview backdrop: it shows behind the zoomed-out
+// workspaces and stays still when switching workspaces.
+layer-rule {
+    // awww's namespace, plus swaybg's ("wallpaper") as a fallback (see `niri msg layers`)
+    match namespace="^(awww-daemon|wallpaper)$"
+    place-within-backdrop true
 }
 // }}}
 
@@ -325,11 +337,14 @@ spawn-at-startup "playerctld" "daemon"
 spawn-sh-at-startup "wl-paste --type text --watch sh -c 'cliphist store && pkill -RTMIN+8 -x waybar'"
 spawn-sh-at-startup "wl-paste --type image --watch sh -c 'cliphist store && pkill -RTMIN+8 -x waybar'"
 
-// nirimap(AUR)
-spawn-at-startup "nirimap"
+// nirimap(AUR) — disabled: pops up whenever focus moves to a layer surface
+// (e.g. the swaync panel), and has no option to ignore that.
+// spawn-at-startup "nirimap"
 
 // Set wallpaper
-spawn-sh-at-startup "swaybg -i ~/.local/share/thinkpad_wallpaper.jpg -m fill"
+// awww restores the last wallpaper by itself; change it with Mod+Alt+W.
+spawn-at-startup "awww-daemon"
+// spawn-sh-at-startup "swaybg -i ~/.local/share/thinkpad_wallpaper.jpg -m fill"
 
 // To run a shell command (with variables, pipes, etc.), use spawn-sh-at-startup:
 // spawn-sh-at-startup "qs -c ~/source/qs/MyAwesomeShell"
@@ -579,9 +594,16 @@ binds {
     Mod+Shift+C hotkey-overlay-title="Open Codex" {
         spawn "kitty" "--hold" "--execute" "codex";
     }
-    // Launcher: fuzzel (config in ~/.config/fuzzel/fuzzel.ini)
-    Mod+D hotkey-overlay-title="Launch an Application: fuzzel" { spawn "fuzzel"; }
+    // Launcher: rofi with the Hyprland-branch theme (Apps / Run / Windows tabs)
+    Mod+D hotkey-overlay-title="Launch an Application: rofi" {
+        spawn "rofi" "-show" "drun" "-modi" "drun,run,window" "-theme" "rice-launcher";
+    }
+    // fuzzel: Mod+D hotkey-overlay-title="Launch an Application: fuzzel" { spawn "fuzzel"; }
     // rofi launcher (bottom bar, ~/.config/rofi): spawn "rofi" "-show" "drun";
+    // Wallpaper (awww, ~/media/pics/wallpapers): thumbnail picker / random.
+    // Mod+W and Mod+Shift+W are taken by column width / window height.
+    Mod+Alt+W hotkey-overlay-title="Pick Wallpaper: awww" { spawn "wallpaper"; }
+    Mod+Alt+Shift+W hotkey-overlay-title="Random Wallpaper: awww" { spawn "wallpaper" "random"; }
     // Calculator: rofi-calc (libqalculate). Enter copies the result to the clipboard.
     Mod+Shift+D hotkey-overlay-title="Calculator: rofi-calc" {
         spawn "rofi" "-show" "calc" "-modi" "calc" "-theme" "pink-calc" "-display-calc" "=" "-no-show-match" "-no-sort" "-calc-command" "printf %s '{result}' | wl-copy";
