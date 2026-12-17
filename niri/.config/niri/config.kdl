@@ -113,7 +113,8 @@ output "eDP-1" {
 
 // {{{ layout
 layout {
-    gaps 0
+    // Hyprland branch: gaps_in 1 (= 2px between windows); niri has one value for all gaps.
+    gaps 2
     // When to center a column when changing focus, options are:
     // - "never", default behavior, focusing an off-screen column will keep at the left
     //   or right edge of the screen.
@@ -122,6 +123,8 @@ layout {
     //   together with the previously focused column.
     center-focused-column "never"
 
+    // A lone column on a workspace sits in the middle instead of hugging the left edge.
+    always-center-single-column
     // You can customize the widths that "switch-preset-column-width" (Mod+R) toggles between.
     preset-column-widths {
         // Proportion sets the width as a fraction of the output width, taking gaps into account.
@@ -192,8 +195,10 @@ layout {
         // If you enable the border, you probably want to disable the focus ring.
         // off
 
-        width 4
+        width 2
         active-color "#cdcdcd"
+        // Rose gradient matching waybar / fuzzel / rofi; overrides active-color above.
+        active-gradient from="#ff6b8a" to="#b9788a" angle=45
         inactive-color "#505050"
 
         // Color of the border around windows that request your attention.
@@ -210,7 +215,7 @@ layout {
     // {{{ shadow
     // You can enable drop shadows for windows.
     shadow {
-        // on
+        on
 
         // By default, the shadow draws only around its window, and not behind it.
         // Uncomment this setting to make the shadow draw behind its window.
@@ -231,17 +236,18 @@ layout {
         // You can change how shadows look. The values below are in logical
         // pixels and match the CSS box-shadow properties.
 
+        // Hyprland branch: tight dark shadow (range 4, color 0xee1a1a1a).
         // Softness controls the shadow blur radius.
-        softness 24
+        softness 12
 
         // Spread expands the shadow.
         spread 2
 
         // Offset moves the shadow relative to the window.
-        offset x=0 y=4
+        offset x=0 y=2
 
         // You can also change the shadow color and opacity.
-        color "#0006"
+        color "#1a1a1aee"
     }
 
     // Struts shrink the area occupied by windows, similarly to layer-shell panels.
@@ -257,6 +263,30 @@ layout {
         // bottom 64
     }
     // }}}
+
+    // Drop-target hint while dragging a window with Mod+LMB (default is orange).
+    insert-hint {
+        color "#ff6b8a50"
+    }
+
+    // Tab bar for tabbed columns (Mod+V). Active tab follows the border gradient.
+    tab-indicator {
+        hide-when-single-tab
+        place-within-column
+        position "left"
+        width 4
+        gap 3
+        gaps-between-tabs 2
+        corner-radius 4
+        inactive-color "#3d2935"
+        urgent-color "#9b0000"
+    }
+}
+
+// Overview (Mod+O / top-left hot corner): backdrop matches the waybar/wallpaper black.
+overview {
+    zoom 0.5
+    backdrop-color "#0b0b0d"
 }
 // }}}
 
@@ -274,8 +304,9 @@ spawn-at-startup "niri" "msg" "action" "focus-workspace" "main"
 // This line starts waybar, a commonly used bar for Wayland compositors.
 spawn-at-startup "waybar"
 
-// This line starts dunst, a lighweight notification-daemon
-spawn-at-startup "dunst"
+// Notifications: swaync (popups + control center), replaces dunst.
+spawn-at-startup "swaync"
+// spawn-at-startup "dunst"
 
 // Lock after 5 minutes of inactivity, turn displays off after 8 minutes,
 // and always lock before the system suspends.
@@ -328,6 +359,38 @@ animations {
 
     // Slow down all animations by this factor. Values below 1 speed them up instead.
     slowdown 1
+
+    // Hyprland branch: windowsIn "popin 87%" on the "easy" spring
+    // (mass 1, stiffness 400, damping 35 → damping-ratio 35 / (2·√400) = 0.875).
+    // Window grows from 87% size while fading in. niri default: from 50%, 150 ms.
+    window-open {
+        spring damping-ratio=0.875 stiffness=400 epsilon=0.0001
+        custom-shader r"
+            vec4 open_color(vec3 coords_geo, vec3 size_geo) {
+                float scale = 0.87 + 0.13 * niri_progress;
+                coords_geo = vec3((coords_geo.xy - vec2(0.5)) / scale + vec2(0.5), 1.0);
+                vec3 coords_tex = niri_geo_to_tex * coords_geo;
+                vec4 color = texture2D(niri_tex, coords_tex.st);
+                return color * niri_clamped_progress;
+            }
+        "
+    }
+
+    // Hyprland branch: windowsOut "popin 87%", short and linear.
+    // Window shrinks to 87% while fading out. niri default: to 80%.
+    window-close {
+        duration-ms 150
+        curve "linear"
+        custom-shader r"
+            vec4 close_color(vec3 coords_geo, vec3 size_geo) {
+                float scale = 1.0 - 0.13 * niri_clamped_progress;
+                coords_geo = vec3((coords_geo.xy - vec2(0.5)) / scale + vec2(0.5), 1.0);
+                vec3 coords_tex = niri_geo_to_tex * coords_geo;
+                vec4 color = texture2D(niri_tex, coords_tex.st);
+                return color * (1.0 - niri_clamped_progress);
+            }
+        "
+    }
 }
 
 // Window rules let you adjust behavior for individual windows.
@@ -423,8 +486,30 @@ window-rule {
 
 // Enable rounded corners for all windows.
 window-rule {
-    geometry-corner-radius 0
+    // Hyprland branch: rounding 10.
+    geometry-corner-radius 10
     clip-to-geometry true
+    // Don't paint the border colour behind the window: otherwise semi-transparent
+    // windows (kitty, background_opacity 0.75) get tinted by the rose gradient.
+    draw-border-with-background false
+}
+
+// Blur behind kitty (semi-transparent), like Hyprland's global blur.
+window-rule {
+    match app-id="^kitty$"
+    background-effect {
+        blur true
+    }
+}
+
+// Floating kitty (temp-terminal, ncmpcpp…) blurs the windows below it, not just the
+// wallpaper. Experimental in 26.04: no blur during open/close animation or drag.
+window-rule {
+    match app-id="^(temp-terminal|ncmpcpp-scratch)$"
+    match app-id="^kitty$" is-floating=true
+    background-effect {
+        xray false
+    }
 }
 
 window-rule {
@@ -506,7 +591,9 @@ binds {
     // Emoji picker: fuzzel (list from rofi-emoji). Types the emoji and copies it.
     Mod+Semicolon hotkey-overlay-title="Emoji Picker: fuzzel" { spawn "/home/Juliet/.local/bin/fuzzel-emoji"; }
     Mod+Shift+N hotkey-overlay-title="Notification History" {
-        spawn "/home/Juliet/.local/bin/waybar-notifications" "show";
+        // swaync control center (same as clicking the waybar bell)
+        spawn "swaync-client" "-t" "-sw";
+        // dunst: spawn "/home/Juliet/.local/bin/waybar-notifications" "show";
         // rofi: spawn "/home/Juliet/.local/bin/rofi-notifications";
     }
     Mod+Alt+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"; }
