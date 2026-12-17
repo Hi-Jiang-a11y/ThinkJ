@@ -297,6 +297,12 @@ overview {
     zoom 0.5
     // Only visible where the wallpaper doesn't cover (e.g. if awww isn't running).
     backdrop-color "#0b0b0d"
+
+    // Workspaces are transparent (wallpaper sits in the backdrop), so their shadow
+    // only darkened a frame around them and left a visible rectangle on the wallpaper.
+    workspace-shadow {
+        off
+    }
 }
 
 // Lighter background blur (defaults: passes 3, offset 3, saturation 1.5):
