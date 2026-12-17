@@ -1,0 +1,79 @@
+#!/usr/bin/env bash
+# Wallpaper switcher for awww (niri and Hyprland).
+#   wallpaper          rofi thumbnail grid (same look as the Mod+D launcher)
+#   wallpaper random   random wallpaper (never the current one)
+#   wallpaper FILE     set FILE
+# The chosen file is linked at ~/.cache/current-wallpaper, which swaylock can use,
+# so the lock screen always shows the current wallpaper.
+# Based on ~/.config/hypr/scripts/wallpaper.sh; adds .bmp and works without hyprctl.
+set -u
+
+DIR="${WALLPAPER_DIR:-$HOME/media/pics/wallpapers}"
+THUMBS="$HOME/.cache/wallpaper-thumbs"
+CURRENT="$HOME/.cache/current-wallpaper"
+THEME="rice-launcher"   # ~/.config/rofi/rice-launcher.rasi
+
+list() {
+    find -L "$DIR" -maxdepth 1 -type f \
+        \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' \
+           -o -iname '*.gif' -o -iname '*.bmp' \) \
+        | sort
+}
+
+# Where the "grow" transition starts, as screen fractions.
+# Hyprland: the cursor position. niri has no cursor-position IPC: screen centre.
+transition_pos() {
+    if [ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" ] && command -v hyprctl >/dev/null; then
+        hyprctl -j monitors | jq -r --argjson c "$(hyprctl -j cursorpos)" '
+            .[] | select(.focused)
+            | "\((($c.x - .x) / (.width / .scale)) * 1000 | round / 1000),\((($c.y - .y) / (.height / .scale)) * 1000 | round / 1000)"' 2>/dev/null
+    fi
+}
+
+apply() {
+    local file=$1 pos
+    pos=$(transition_pos)
+    awww img "$file" \
+        --transition-type grow --transition-pos "${pos:-0.5,0.5}" --invert-y \
+        --transition-duration 1.2 --transition-fps 60 --transition-step 90 \
+    && ln -sfn "$(readlink -f "$file")" "$CURRENT"
+}
+
+# Cached square thumbnails (rofi icon boxes are square), rebuilt when the source is newer
+thumb() {
+    local src=$1 t="$THUMBS/$(printf '%s' "$1" | md5sum | cut -c1-16).png"
+    if [ ! -f "$t" ] || [ "$src" -nt "$t" ]; then
+        magick "${src}[0]" -thumbnail 320x320^ -gravity center -extent 320x320 "$t" 2>/dev/null
+    fi
+    printf '%s' "$t"
+}
+
+pick() {
+    mkdir -p "$THUMBS"
+    local files
+    mapfile -t files < <(list)
+    [ ${#files[@]} -gt 0 ] || { notify-send -a Wallpaper "No wallpapers" "Put images in $DIR"; exit 1; }
+
+    # rofi dmenu rows: "name\0icon\x1f<thumbnail>"; -format i returns the row index
+    local idx
+    idx=$(for f in "${files[@]}"; do
+            printf '%s\0icon\x1f%s\n' "$(basename "${f%.*}")" "$(thumb "$f")"
+          done | rofi -dmenu -i -show-icons -format i -p Wallpaper -theme "$THEME" -theme-str '
+            window       { width: 960px; }
+            mainbox      { children: [ inputbar, listview ]; }
+            entry        { placeholder: "Search wallpapers…"; }
+            listview     { columns: 4; lines: 2; flow: horizontal; fixed-columns: true; spacing: 10px; fixed-height: true; }
+            element      { orientation: vertical; padding: 8px; spacing: 6px; }
+            element-icon { size: 180px; horizontal-align: 0.5; }
+            element-text { horizontal-align: 0.5; }') || exit 0
+    [ -n "$idx" ] && apply "${files[$idx]}"
+}
+
+case "${1:-}" in
+    "")      pick ;;
+    random)
+        cur=$(readlink -f "$CURRENT" 2>/dev/null)
+        next=$(list | grep -vxF -- "${cur:-}" | shuf -n1)
+        [ -n "$next" ] && apply "$next" ;;
+    *)       apply "$(readlink -f "$1")" ;;
+esac

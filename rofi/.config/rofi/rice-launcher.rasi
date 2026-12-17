@@ -1,0 +1,170 @@
+/*
+ * rofi launcher for the Hyprland rice: centered rounded panel, same palette
+ * as waybar / swaync (dark base, rose accent #b9788a).
+ * Use:  rofi -show drun -theme rice-launcher
+ */
+
+configuration {
+    show-icons:          true;
+    icon-theme:          "Papirus-Dark";
+    drun-display-format: "{name}";
+    display-drun:        "󰀻 Apps";
+    display-run:         " Run";
+    display-window:      " Windows";
+}
+
+* {
+    base:     #0b0b0d;
+    surface:  #151217;
+    hover:    #1f1a21;
+    border:   #2b252d;
+    text:     #e7dfe8;
+    subtext:  #d8d2dc;
+    muted:    #958b98;
+    accent:   #b9788a;
+
+    font:             "JetBrainsMono Nerd Font 12";
+    background-color: transparent;
+    text-color:       @text;
+    spacing:          0;
+}
+
+window {
+    location:         center;
+    anchor:           center;
+    width:            560px;
+    background-color: @base;
+    border:           1px;
+    border-color:     @border;
+    border-radius:    14px;
+}
+
+mainbox {
+    padding:  16px;
+    spacing:  12px;
+    children: [ inputbar, mode-switcher, listview, message ];
+}
+
+/* ---------- search field (pill) ---------- */
+inputbar {
+    padding:          10px 16px;
+    spacing:          10px;
+    background-color: @surface;
+    border:           1px;
+    border-color:     @border;
+    border-radius:    999px;
+    children:         [ icon-search, entry ];
+}
+
+icon-search {
+    expand:     false;
+    filename:   "search";
+    size:       1.1em;
+    vertical-align: 0.5;
+}
+
+entry {
+    placeholder:       "Search…";
+    placeholder-color: @muted;
+    cursor-color:      @accent;
+    vertical-align:    0.5;
+}
+
+/* ---------- mode tabs (Apps / Run / Windows) ---------- */
+mode-switcher {
+    spacing: 8px;
+}
+
+button {
+    padding:          6px 0;
+    background-color: @surface;
+    border:           1px;
+    border-color:     @border;
+    border-radius:    999px;
+    text-color:       @muted;
+    horizontal-align: 0.5;
+}
+
+button selected {
+    background-color: @accent;
+    border-color:     @accent;
+    text-color:       @base;
+}
+
+/* ---------- results ---------- */
+listview {
+    lines:        8;
+    columns:      1;
+    fixed-height: true;
+    spacing:      4px;
+    scrollbar:    false;
+    cycle:        true;
+}
+
+element {
+    padding:       8px 12px;
+    spacing:       12px;
+    border-radius: 10px;
+    orientation:   horizontal;
+}
+
+element normal.normal,
+element alternate.normal {
+    background-color: transparent;
+    text-color:       @subtext;
+}
+
+element selected.normal {
+    background-color: @accent;
+    text-color:       @base;
+}
+
+element normal.active,
+element alternate.active {
+    text-color: @accent;
+}
+
+element selected.active {
+    background-color: @accent;
+    text-color:       @base;
+}
+
+element normal.urgent,
+element alternate.urgent {
+    text-color: #ff6b8a;
+}
+
+element-icon {
+    size:           1.6em;
+    vertical-align: 0.5;
+}
+
+element-text {
+    text-color:     @subtext;
+    vertical-align: 0.5;
+    highlight:      bold;
+}
+
+/* ---------- messages / errors ---------- */
+message {
+    padding:          8px 12px;
+    background-color: @surface;
+    border-radius:    10px;
+}
+
+textbox {
+    text-color: @muted;
+}
+
+error-message {
+    padding:          12px;
+    background-color: @base;
+    border:           1px;
+    border-color:     #ff6b8a;
+    border-radius:    12px;
+}
+
+/* Selected row text: dark on the rose highlight */
+element-text selected {
+    text-color: @base;
+}
