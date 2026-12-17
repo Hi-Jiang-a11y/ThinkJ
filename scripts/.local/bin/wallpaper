@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Wallpaper switcher for awww (niri and Hyprland).
 #   wallpaper          rofi thumbnail grid (same look as the Mod+D launcher)
-#   wallpaper random   random wallpaper (never the current one)
+#   wallpaper random   random wallpaper (never the current one), random transition effect
 #   wallpaper FILE     set FILE
 # The chosen file is linked at ~/.cache/current-wallpaper, which swaylock can use,
 # so the lock screen always shows the current wallpaper.
@@ -30,11 +30,19 @@ transition_pos() {
     fi
 }
 
+# apply FILE [random]
+#   default: "grow" out of the cursor (Hyprland) / screen centre (niri)
+#   random:  awww picks a random transition effect each time (used by `wallpaper random`)
 apply() {
     local file=$1 pos
-    pos=$(transition_pos)
-    awww img "$file" \
-        --transition-type grow --transition-pos "${pos:-0.5,0.5}" --invert-y \
+    local -a transition
+    if [ "${2:-}" = random ]; then
+        transition=(--transition-type random)
+    else
+        pos=$(transition_pos)
+        transition=(--transition-type grow --transition-pos "${pos:-0.5,0.5}" --invert-y)
+    fi
+    awww img "$file" "${transition[@]}" \
         --transition-duration 1.2 --transition-fps 60 --transition-step 90 \
     && ln -sfn "$(readlink -f "$file")" "$CURRENT"
 }
@@ -74,6 +82,6 @@ case "${1:-}" in
     random)
         cur=$(readlink -f "$CURRENT" 2>/dev/null)
         next=$(list | grep -vxF -- "${cur:-}" | shuf -n1)
-        [ -n "$next" ] && apply "$next" ;;
+        [ -n "$next" ] && apply "$next" random ;;
     *)       apply "$(readlink -f "$1")" ;;
 esac

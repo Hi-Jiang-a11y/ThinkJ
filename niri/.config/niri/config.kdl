@@ -361,6 +361,10 @@ spawn-sh-at-startup "wl-paste --type image --watch sh -c 'cliphist store && pkil
 spawn-at-startup "awww-daemon"
 // spawn-sh-at-startup "swaybg -i ~/.local/share/thinkpad_wallpaper.jpg -m fill"
 
+// Slideshow: random wallpaper with a random transition every 30 min (1800 s).
+// awww has no built-in rotation. Stop it for this session: pkill -f wallpaper-slideshow
+spawn-sh-at-startup "exec -a wallpaper-slideshow sh -c 'while sleep 1800; do \"$HOME/.local/bin/wallpaper\" random; done'"
+
 // Hot corners beyond niri's own (top-left = overview): top-right opens swaync.
 // niri's hot corners can only open the overview, so waycorner runs the command.
 spawn-sh-at-startup "waycorner -c ~/.config/niri/waycorner.toml"
