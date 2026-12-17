@@ -1,8 +1,9 @@
 /*
  * waybar theme: floating bar, each module is a rounded "pill".
- * Palette (same as before):
- *   base #0b0b0d  surface #151217  border #2b252d
- *   text #e7dfe8  subtext #d8d2dc  muted #958b98
+ * Palette:
+ *   pill rgba(52,32,44,.75)  tooltip rgba(40,24,34,.95)  border rgba(185,120,138,.35)
+ *   hover rgba(96,60,79,.75)  (was near-black #0b0b0d / #151217 / #2b252d)
+ *   text #e7dfe8  subtext #d8d2dc  muted #b3a0ab
  *   accent #b9788a  red #ff6b8a  red-bg #2b151e
  */
 
@@ -22,7 +23,7 @@ window#waybar {
 }
 
 tooltip {
-    background: #151217;
+    background: rgba(40, 24, 34, 0.95);
     border: 1px solid #b9788a;
     border-radius: 8px;
     color: #e7dfe8;
@@ -50,8 +51,8 @@ tooltip label {
 #network,
 #battery,
 #group-tray {
-    background: rgba(21, 18, 23, 0.92);
-    border: 1px solid #2b252d;
+    background: rgba(52, 32, 44, 0.75);
+    border: 1px solid rgba(185, 120, 138, 0.35);
     border-radius: 999px;
     padding: 0 12px;
     margin: 0;
@@ -77,14 +78,14 @@ window#waybar.empty #window {
     margin: 3px 1px;
     padding: 0 9px;
     border-radius: 999px;
-    color: #958b98;
+    color: #b3a0ab;
     background: transparent;
     transition: all 0.2s ease;
 }
 
 #workspaces button:hover {
     color: #e7dfe8;
-    background: #1f1a21;
+    background: rgba(96, 60, 79, 0.75);
     box-shadow: none;
 }
 
@@ -107,7 +108,7 @@ window#waybar.empty #window {
 }
 
 #window {
-    color: #958b98;
+    color: #b3a0ab;
     font-size: 12px;
 }
 
@@ -136,7 +137,7 @@ window#waybar.empty #window {
 
 #pulseaudio.muted,
 #network.disconnected {
-    color: #958b98;
+    color: #b3a0ab;
 }
 
 #temperature.critical,
@@ -220,8 +221,8 @@ window#waybar #workspaces.taskbar {
 window#waybar #workspaces.taskbar > button,
 window#waybar #workspaces.taskbar > button.active,
 window#waybar #workspaces.taskbar > button:hover {
-    background: rgba(21, 18, 23, 0.92);
-    border: 1px solid #2b252d;
+    background: rgba(52, 32, 44, 0.75);
+    border: 1px solid rgba(185, 120, 138, 0.35);
     border-radius: 999px;
     box-shadow: none;
     color: #d8d2dc;
@@ -248,7 +249,7 @@ window#waybar #workspaces.taskbar .taskbar-window {
 }
 
 window#waybar #workspaces.taskbar .taskbar-window:hover {
-    background: #1f1a21;
+    background: rgba(96, 60, 79, 0.75);
 }
 
 /* Focused window: outlined, not filled */

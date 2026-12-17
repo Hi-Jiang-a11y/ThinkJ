@@ -5,17 +5,17 @@
  */
 /* ---------- palette (CSS variables used by the stock stylesheet) ---------- */
 :root {
-  --cc-bg: rgba(11, 11, 13, 0.92);
-  --noti-border-color: #2b252d;
-  --noti-bg: 21, 18, 23;
-  --noti-bg-alpha: 0.96;
-  --noti-bg-darker: #0f0d10;
-  --noti-bg-hover: #1f1a21;
+  --cc-bg: rgba(40, 24, 34, 0.88);
+  --noti-border-color: rgba(185, 120, 138, 0.35);
+  --noti-bg: 52, 32, 44;
+  --noti-bg-alpha: 0.88;
+  --noti-bg-darker: #281822;
+  --noti-bg-hover: #5a384a;
   --noti-bg-focus: rgba(185, 120, 138, 0.18);
-  --noti-close-bg: #2b252d;
+  --noti-close-bg: #4a2e3c;
   --noti-close-bg-hover: #b9788a;
   --text-color: #e7dfe8;
-  --text-color-disabled: #958b98;
+  --text-color-disabled: #b3a0ab;
   --bg-selected: #b9788a;
   --border-radius: 10px;
   --font-size-body: 13px;
@@ -24,18 +24,18 @@
 }
 
 /* Fallback named colors (older parts of the stock stylesheet) */
-@define-color cc-bg rgba(11, 11, 13, 0.92);
-@define-color noti-border-color #2b252d;
-@define-color noti-bg rgba(21, 18, 23, 0.96);
-@define-color noti-bg-opaque #151217;
-@define-color noti-bg-darker #0f0d10;
-@define-color noti-bg-hover #1f1a21;
-@define-color noti-bg-hover-opaque #1f1a21;
+@define-color cc-bg rgba(40, 24, 34, 0.88);
+@define-color noti-border-color rgba(185, 120, 138, 0.35);
+@define-color noti-bg rgba(52, 32, 44, 0.88);
+@define-color noti-bg-opaque #34202c;
+@define-color noti-bg-darker #281822;
+@define-color noti-bg-hover #5a384a;
+@define-color noti-bg-hover-opaque #5a384a;
 @define-color noti-bg-focus rgba(185, 120, 138, 0.18);
-@define-color noti-close-bg #2b252d;
+@define-color noti-close-bg #4a2e3c;
 @define-color noti-close-bg-hover #b9788a;
 @define-color text-color #e7dfe8;
-@define-color text-color-disabled #958b98;
+@define-color text-color-disabled #b3a0ab;
 @define-color bg-selected #b9788a;
 
 * {
@@ -44,7 +44,7 @@
 
 /* ---------- popups ---------- */
 .floating-notifications .notification {
-  border: 1px solid #2b252d;
+  border: 1px solid rgba(185, 120, 138, 0.35);
 }
 
 /* Rose bar on the left edge of every notification */
@@ -53,7 +53,7 @@
 }
 
 .notification-row .notification-background .notification.low {
-  border-left-color: #958b98;
+  border-left-color: #b3a0ab;
 }
 
 .notification-row .notification-background .notification.critical {
@@ -67,7 +67,7 @@
 }
 
 .notification-row .notification-background .notification .notification-default-action .notification-content .text-box .time {
-  color: #958b98;
+  color: #b3a0ab;
 }
 
 .notification-row .notification-background .notification .notification-default-action .notification-content .text-box .body {
@@ -80,8 +80,8 @@
 
 /* ---------- control center ---------- */
 .control-center {
-  background: #0b0b0d;
-  border: 1px solid #2b252d;
+  background: rgba(40, 24, 34, 0.88);
+  border: 1px solid rgba(185, 120, 138, 0.35);
   border-radius: 12px;
 }
 
@@ -97,16 +97,16 @@
 
 .widget-title > button,
 .widget-buttons-grid flowboxchild > button {
-  background: #151217;
+  background: rgba(64, 40, 54, 0.72);
   color: #d8d2dc;
-  border: 1px solid #2b252d;
+  border: 1px solid rgba(185, 120, 138, 0.35);
   border-radius: 8px;
   padding: 4px 10px;
 }
 
 .widget-title > button:hover,
 .widget-buttons-grid flowboxchild > button:hover {
-  background: #1f1a21;
+  background: #5a384a;
   border-color: #b9788a;
 }
 
@@ -121,7 +121,7 @@
 }
 
 .widget-dnd switch {
-  background: #2b252d;
+  background: #4a2e3c;
   border-radius: 999px;
 }
 
@@ -137,8 +137,8 @@
 /* Sliders (volume / backlight) */
 .widget-volume,
 .widget-backlight {
-  background: #151217;
-  border: 1px solid #2b252d;
+  background: rgba(64, 40, 54, 0.72);
+  border: 1px solid rgba(185, 120, 138, 0.35);
   border-radius: 10px;
   padding: 4px 10px;
 }
@@ -152,7 +152,7 @@
 
 .widget-volume trough,
 .widget-backlight trough {
-  background: #2b252d;
+  background: #4a2e3c;
   border-radius: 999px;
   min-height: 6px;
 }
@@ -174,12 +174,12 @@
 
 /* Media player */
 .widget-mpris .widget-mpris-player {
-  border: 1px solid #2b252d;
+  border: 1px solid rgba(185, 120, 138, 0.35);
   border-radius: 10px;
 }
 
 .control-center .control-center-list-placeholder {
-  color: #958b98;
+  color: #b3a0ab;
 }
 
 /* Groups: no extra rectangle behind stacked notifications */
