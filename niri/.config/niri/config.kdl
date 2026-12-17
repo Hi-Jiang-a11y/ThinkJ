@@ -44,12 +44,16 @@ input {
     }
 
     disable-power-key-handling
+    // Both off: clicking a waybar workspace / taskbar icon changed focus and the
+    // cursor warped away. Focus now changes only by click or keyboard.
     // Uncomment this to make the mouse warp to the center of newly focused windows.
-    warp-mouse-to-focus
+    // warp-mouse-to-focus
 
     // Focus windows and outputs automatically when moving the mouse into them.
     // Setting max-scroll-amount="0%" makes it work only on windows already fully on screen.
-    focus-follows-mouse max-scroll-amount="0%"
+    // (Off together with warp-mouse-to-focus: without warping, a nudge of the mouse
+    // would hand focus back to the window under the cursor after a keyboard switch.)
+    // focus-follows-mouse max-scroll-amount="0%"
 }
 // }}}
 // {{{ gestures
