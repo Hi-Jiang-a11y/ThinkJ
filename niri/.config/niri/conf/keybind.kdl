@@ -1,0 +1,228 @@
+// Most actions that you can bind here can also be invoked programmatically with
+// `niri msg action do-something`.
+binds {
+
+    Mod+Shift+Slash { show-hotkey-overlay; }
+    // Volume keys mappings for PipeWire & WirePlumber.
+    // The allow-when-locked=true property makes them work even when the session is locked.
+    // Using spawn-sh allows to pass multiple arguments together with the command.
+    // "-l 0.6" limits the volume to 60%.
+    XF86AudioRaiseVolume        allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@   0.05+ -l 1";   }
+    Shift+XF86AudioRaiseVolume  allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@   0.01+ -l 0.6"; }
+	XF86AudioLowerVolume        allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@   0.05-";        }
+    Shift+XF86AudioLowerVolume  allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@   0.01-";        }
+	XF86AudioMute               allow-when-locked=true { spawn-sh "wpctl set-mute   @DEFAULT_AUDIO_SINK@   toggle";       }
+    XF86AudioMicMute            allow-when-locked=true { spawn-sh "wpctl set-mute   @DEFAULT_AUDIO_SOURCE@ toggle";       }
+    // Single press: play/pause. Double press within 350 ms: next track.
+    XF86AudioPlay               allow-when-locked=true repeat=false { spawn "~/.local/bin/media-key-double-tap"; }
+    XF86AudioStop               allow-when-locked=true repeat=false { spawn-sh "playerctl stop";                 }
+    XF86AudioPrev               allow-when-locked=true repeat=false { spawn-sh "playerctl previous";             }
+    XF86AudioNext               allow-when-locked=true repeat=false { spawn-sh "playerctl next";                 }
+    // Brightness key mappings for brightnessctl.
+    // You can use regular spawn with multiple arguments too (to avoid going through "sh"),
+    // but you need to manually put each argument in separate "" quotes.
+    XF86MonBrightnessUp         allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "+5%"; }
+    Shift+XF86MonBrightnessUp   allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "+1%"; }
+	XF86MonBrightnessDown       allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "5%-"; }
+    Shift+XF86MonBrightnessDown allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "1%-"; }
+
+    Mod+O repeat=false  { toggle-overview; }
+
+    Mod+Q repeat=false  { close-window; }
+
+    Mod+H               { focus-column-left; }
+    Mod+J               { focus-window-down; }
+    Mod+K               { focus-window-up; }
+    Mod+L               { focus-column-right; }
+    Mod+Home            { focus-column-first; }
+    Mod+End             { focus-column-last; }
+
+    Mod+Ctrl+H          { move-column-left; }
+    Mod+Ctrl+J          { move-window-down; }
+    Mod+Ctrl+K          { move-window-up; }
+    Mod+Ctrl+L          { move-column-right; }
+    Mod+Ctrl+Home       { move-column-to-first; }
+    Mod+Ctrl+End        { move-column-to-last; }
+
+    Mod+Shift+H         { focus-monitor-left; }
+    Mod+Shift+J         { focus-monitor-down; }
+    Mod+Shift+K         { focus-monitor-up; }
+    Mod+Shift+L         { focus-monitor-right; }
+    Mod+Shift+Ctrl+H    { move-column-to-monitor-left; }
+    Mod+Shift+Ctrl+J    { move-column-to-monitor-down; }
+    Mod+Shift+Ctrl+K    { move-column-to-monitor-up; }
+    Mod+Shift+Ctrl+L    { move-column-to-monitor-right; }
+
+    Mod+U               { focus-workspace-down; }
+    Mod+I               { focus-workspace-up; }
+    Mod+Page_Down       { focus-workspace-down; }
+    Mod+Page_Up         { focus-workspace-up; }
+
+    Mod+Ctrl+U          { move-column-to-workspace-down; }
+    Mod+Ctrl+I          { move-column-to-workspace-up; }
+    Mod+Ctrl+Page_Down  { move-column-to-workspace-down; }
+    Mod+Ctrl+Page_Up    { move-column-to-workspace-up; }
+
+    Mod+Shift+U         { move-workspace-down; }
+    Mod+Shift+I         { move-workspace-up; }
+    Mod+Shift+Page_Down { move-workspace-down; }
+    Mod+Shift+Page_Up   { move-workspace-up; }
+
+    // Numbering starts at main, matching the waybar labels: scratch sits above
+    // main (niri index 1), so Mod+N goes to niri index N+1.
+    Mod+1               { focus-workspace "main"; }
+    Mod+2               { focus-workspace 3; }
+    Mod+3               { focus-workspace 4; }
+    Mod+4               { focus-workspace 5; }
+    Mod+5               { focus-workspace 6; }
+    Mod+6               { focus-workspace 7; }
+    Mod+7               { focus-workspace 8; }
+    Mod+8               { focus-workspace 9; }
+    Mod+9               { focus-workspace 10; }
+
+    Mod+BracketLeft     { consume-or-expel-window-left; }
+    Mod+BracketRight    { consume-or-expel-window-right; }
+    Mod+Comma           { consume-window-into-column; }
+    Mod+Period          { expel-window-from-column; }
+
+    Mod+Space           { switch-preset-column-width; }
+    Mod+Shift+Space     { switch-preset-window-height; }
+
+    Mod+R { set-column-width "50%"; }
+
+    Mod+F               { maximize-column; }
+    Mod+Shift+F         { fullscreen-window; }
+    Mod+Ctrl+F          { expand-column-to-available-width; }
+    Mod+C               { center-column; }
+    Mod+Ctrl+C          { center-visible-columns; }
+    Mod+Ctrl+R          { reset-window-height; }
+
+    Mod+Minus           { set-column-width "-10%"; }
+    Mod+Equal           { set-column-width "+10%"; }
+    Mod+Shift+Minus     { set-window-height "-10%"; }
+    Mod+Shift+Equal     { set-window-height "+10%"; }
+
+    Mod+P               { switch-focus-between-floating-and-tiling; }
+    Mod+Shift+P         { toggle-window-floating; }
+
+    Mod+Shift+R         { set-column-width "66.667%"; }
+    // Toggle tabbed column display mode.
+    // Windows in this column will appear as vertical tabs,
+    // rather than stacked on top of each other.
+    Mod+V               { toggle-column-tabbed-display; }
+
+
+    Mod+WheelScrollRight            { focus-column-right; }
+    Mod+WheelScrollLeft             { focus-column-left; }
+    Mod+Ctrl+WheelScrollRight       { move-column-right; }
+    Mod+Ctrl+WheelScrollLeft        { move-column-left; }
+
+    Mod+Shift+WheelScrollDown       { focus-column-right; }
+    Mod+Shift+WheelScrollUp         { focus-column-left; }
+    Mod+Ctrl+Shift+WheelScrollDown  { move-column-right; }
+    Mod+Ctrl+Shift+WheelScrollUp    { move-column-left; }
+
+    MouseForward                    { focus-window-up; }
+    MouseBack                       { focus-window-down; }
+    Mod+Ctrl+MouseForward           { move-window-up; }
+    Mod+Ctrl+MouseBack              { move-window-down; }
+    Mod+MouseForward                { consume-window-into-column; }
+    Mod+MouseBack                   { expel-window-from-column; }
+    Mod+Shift+MouseRight            { toggle-window-floating; }
+    Mod+WheelScrollDown             cooldown-ms=150 { focus-workspace-down; }
+    Mod+WheelScrollUp               cooldown-ms=150 { focus-workspace-up; }
+    Mod+Ctrl+WheelScrollDown        cooldown-ms=150 { move-column-to-workspace-down; }
+    Mod+Ctrl+WheelScrollUp          cooldown-ms=150 { move-column-to-workspace-up; }
+    Mod+Alt+WheelScrollDown         cooldown-ms=50 { set-column-width "-10%"; }
+    Mod+Alt+WheelScrollUp           cooldown-ms=50 { set-column-width "+10%"; }
+    Mod+Alt+Shift+WheelScrollDown   cooldown-ms=50 { set-window-height "-10%"; }
+    Mod+Alt+Shift+WheelScrollUp     cooldown-ms=50 { set-window-height "+10%"; }
+
+    Print               { screenshot; }
+    Ctrl+Print          { screenshot-screen; }
+    Alt+Print           { screenshot-window; }
+    Shift+Print {
+        spawn-sh "g=$(slurp -d) || exit; grim -g \"$g\" - | satty --filename - --output-filename ~/media/pics/ss/%Y%m%d_%H:%M:%S-satty.png --copy-command wl-copy --early-exit --actions-on-enter save-to-clipboard";
+    }
+
+    Mod+E               { spawn "thunar"; }
+    Mod+Shift+E         { spawn "kitty" "--app-id" "temp-terminal" "--hold" "--execute" "lf"; }
+    Mod+T               { spawn "kitty"; }
+    Mod+Shift+V hotkey-overlay-title="Clipboard History: rofi" {
+        spawn "/home/Juliet/.local/bin/rofi-clipboard";
+        // fuzzel: spawn "/home/Juliet/.local/bin/waybar-clipboard";
+    }
+    Mod+Shift+B hotkey-overlay-title="Reload Waybar" {
+        spawn "pkill" "-SIGUSR2" "-x" "waybar";
+    }
+    // Keyboard pointer: wl-kbptr (config: ~/.config/wl-kbptr/config)
+    // Split: h/j/k/l or arrows keep that half, Enter = left click, g/n/b = left/right/middle, Backspace = undo
+    Mod+G hotkey-overlay-title="Keyboard Click (hjkl): wl-kbptr" { spawn "wl-kbptr" "-o" "modes=split,click"; }
+    // Drag (-d) needs wl-kbptr > 0.4.1; re-enable after the package updates:
+    // Mod+Shift+G hotkey-overlay-title="Keyboard Drag (hjkl): wl-kbptr" { spawn "wl-kbptr" "-o" "modes=split,click" "-d"; }
+    // Tile labels, then refine
+    Mod+Ctrl+G  hotkey-overlay-title="Keyboard Click (labels): wl-kbptr" { spawn "wl-kbptr" "-o" "modes=tile,bisect,click"; }
+    Mod+Shift+O hotkey-overlay-title="OCR Selected Area to Clipboard" {
+        spawn-sh "bash ~/.local/bin/ocr-selection";
+    }
+    Mod+Shift+T hotkey-overlay-title="Open a Floating Temporary Terminal" {
+        spawn "kitty" "--app-id" "temp-terminal" "--title" "Temporary Terminal";
+    }
+    Mod+Shift+C hotkey-overlay-title="Open Claude" {
+        spawn "kitty" "--hold" "--execute" "claude";
+    }
+    // Launcher: rofi with the Hyprland-branch theme (Apps / Run / Windows tabs)
+    Mod+D hotkey-overlay-title="Launch an Application: rofi" {
+        spawn "rofi" "-show" "drun" "-modi" "drun,run,window" "-theme" "rice-launcher";
+    }
+    // fuzzel: Mod+D hotkey-overlay-title="Launch an Application: fuzzel" { spawn "fuzzel"; }
+    // rofi launcher (bottom bar, ~/.config/rofi): spawn "rofi" "-show" "drun";
+    // Wallpaper (awww, ~/media/pics/wallpapers): thumbnail picker / random.
+    // Mod+Shift+W is taken by window height, so random stays on Mod+Alt+Shift+W.
+    Mod+W           hotkey-overlay-title="Pick Wallpaper: awww" { spawn "wallpaper"; }
+    Mod+Alt+Shift+W hotkey-overlay-title="Random Wallpaper: awww" { spawn "wallpaper" "random"; }
+
+    // Emoji picker: fuzzel (list from rofi-emoji). Types the emoji and copies it.
+    Mod+Semicolon hotkey-overlay-title="Emoji Picker: fuzzel" {
+        spawn "/home/Juliet/.local/bin/fuzzel-emoji";
+    }
+    Mod+Shift+N hotkey-overlay-title="Notification History" {
+        // swaync control center (same as clicking the waybar bell)
+        spawn "swaync-client" "-t" "-sw";
+        // dunst: spawn "/home/Juliet/.local/bin/waybar-notifications" "show";
+        // rofi: spawn "/home/Juliet/.local/bin/rofi-notifications";
+    }
+    // hyprlock (~/.config/hypr/hyprlock.conf). Emergency unlock from a TTY: pkill -USR1 hyprlock
+    Mod+Alt+L hotkey-overlay-title="Lock the Screen: hyprlock" { spawn "hyprlock"; }
+    // Use spawn-sh to run a shell command. Do this if you need pipes, multiple commands, etc.
+    // Note: the entire command goes as a single argument. It's passed verbatim to `sh -c`.
+    Super+Alt+S allow-when-locked=true hotkey-overlay-title=null { spawn-sh "pkill orca || exec orca"; }
+    // Applications such as remote-desktop clients and software KVM switches may
+    // request that niri stops processing the keyboard shortcuts defined here
+    // so they may, for example, forward the key presses as-is to a remote machine.
+    // It's a good idea to bind an escape hatch to toggle the inhibitor,
+    // so a buggy application can't hold your session hostage.
+    //
+    // The allow-inhibiting=false property can be applied to other binds as well,
+    // which ensures niri always processes them, even when an inhibitor is active.
+    Mod+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
+
+    Mod+Backspace       { quit; }
+    Mod+Shift+M         { power-off-monitors; }
+
+    Mod+Alt+T repeat=false {
+        spawn "nscratch" "-id" "org.telegram.desktop" "-s" "Telegram";
+    }
+    Mod+Alt+M repeat=false {
+        spawn "nscratch" "-id" "cider" "-s" "flatpak run sh.cider.Cider";
+    }
+    Mod+Alt+N repeat=false {
+        spawn "nscratch" "-id" "ncmpcpp-scratch" "-s" "kitty --app-id ncmpcpp-scratch --title ncmpcpp ncmpcpp";
+    }
+    Mod+Alt+O repeat=false {
+        spawn "nscratch" "-id" "QQ" "-s" "flatpak run com.qq.QQ";
+    }
+    Mod+Alt+E repeat=false {
+        spawn "nscratch" "-id" "eu.betterbird.Betterbird" "-s" "betterbird";
+    }
+}

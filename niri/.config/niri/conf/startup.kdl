@@ -1,0 +1,44 @@
+// {{{ spawn-at-startup
+// Note that running niri as a session supports xdg-desktop-autostart,
+// which may be more convenient to use.
+
+// Make graphical session variables available to D-Bus/systemd services such as
+// xdg-desktop-portal, which provides browser file chooser dialogs.
+spawn-sh-at-startup "systemctl --user set-environment XDG_CURRENT_DESKTOP=niri XDG_SESSION_DESKTOP=niri XDG_SESSION_TYPE=wayland; dbus-update-activation-environment --systemd WAYLAND_DISPLAY DISPLAY"
+
+spawn-at-startup "niri" "msg" "action" "focus-workspace" "main"
+// This line starts waybar, a commonly used bar for Wayland compositors.
+spawn-at-startup "waybar"
+
+// Notifications: swaync
+spawn-at-startup "swaync"
+
+// Lock after 5 minutes of inactivity, turn displays off after 8 minutes,
+// always lock before the system suspends.
+// `pidof hyprlock ||` avoids starting a second one when already locked.
+spawn-at-startup "swayidle" "-w" "timeout" "300" "pidof hyprlock || hyprlock &" "timeout" "480" "niri msg action power-off-monitors" "resume" "niri msg action power-on-monitors" "before-sleep" "pidof hyprlock || { hyprlock & sleep 1; }"
+
+// Polkit authentication agent
+spawn-at-startup "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"
+
+// fcitx5
+spawn-at-startup "fcitx5"
+
+// Track the most recently active MPRIS player (Spotify, mpv-mpris, etc.).
+spawn-at-startup "playerctld" "daemon"
+
+// Keep text and image clipboard history, then update Waybar's CLIP count.
+// The history is wiped once at niri startup, before the text watcher starts.
+spawn-sh-at-startup "cliphist wipe; wl-paste --type text --watch sh -c 'cliphist store && pkill -RTMIN+8 -x waybar'"
+spawn-sh-at-startup "wl-paste --type image --watch sh -c 'cliphist store && pkill -RTMIN+8 -x waybar'"
+
+// Wallpaper
+spawn-at-startup "awww-daemon"
+
+// Slideshow: random wallpaper with a random transition every 30 min
+// awww has no built-in rotation. Stop it for this session: pkill -f wallpaper-slideshow
+spawn-sh-at-startup "exec -a wallpaper-slideshow sh -c 'while sleep 1800; do \"$HOME/.local/bin/wallpaper\" random; done'"
+
+// Hot corners beyond niri's own (top-left = overview): top-right opens swaync.
+// niri's hot corners can only open the overview, so waycorner runs the command.
+spawn-sh-at-startup "waycorner -c ~/.config/niri/conf/waycorner.toml"

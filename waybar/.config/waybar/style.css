@@ -289,3 +289,37 @@ window#waybar #workspaces.taskbar .niri-taskbar-btn.focused {
     background: transparent;
     border-color: #b9788a;
 }
+
+/* ---------- taskbar: "cffi/niri-taskbar" (waybar-niri-taskbar plugin) ---------- */
+/* The plugin ships its own CSS (white hover/focused, red urgent); these override it. */
+.niri-taskbar {
+    background: rgba(52, 32, 44, 0.75);
+    border: 1px solid rgba(185, 120, 138, 0.35);
+    border-radius: 999px;
+    padding: 0 4px;
+}
+
+.niri-taskbar button {
+    margin: 3px 1px;
+    padding: 0 6px;
+    min-width: 0;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background: transparent;
+    box-shadow: none;
+    transition: none;
+}
+
+.niri-taskbar button:hover {
+    background: rgba(96, 60, 79, 0.75);
+}
+
+/* Focused window: outlined, not filled */
+.niri-taskbar button.focused {
+    background: transparent;
+    border-color: #b9788a;
+}
+
+.niri-taskbar button.urgent {
+    background: #6b2338;
+}
