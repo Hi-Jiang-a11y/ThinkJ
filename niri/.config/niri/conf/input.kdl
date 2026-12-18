@@ -1,0 +1,70 @@
+input {
+    keyboard {
+        repeat-rate 35
+		repeat-delay 175
+		xkb {}
+    }
+
+    touchpad {
+        dwt // Disable while typing
+        dwtp // Disable while using using touchpoint
+        // drag false
+        // drag-lock
+        // natural-scroll
+        // accel-speed 0.2
+        // accel-profile "flat"
+        // scroll-method "two-finger"
+        // disabled-on-external-mouse
+    }
+
+    mouse {
+        // natural-scroll
+        // accel-speed 0.2
+        // accel-profile "flat"
+        // scroll-method "no-scroll"
+    }
+
+    trackpoint {
+        accel-speed 0.3
+        accel-profile "flat"
+        // natural-scroll
+        // scroll-method "on-button-down"
+        // scroll-button 273
+        // scroll-button-lock
+        // middle-emulation
+    }
+
+    disable-power-key-handling
+    // Both off: clicking a waybar workspace / taskbar icon changed focus and the
+    // cursor warped away. Focus now changes only by click or keyboard.
+    // Uncomment this to make the mouse warp to the center of newly focused windows.
+    // warp-mouse-to-focus
+
+    // Focus windows and outputs automatically when moving the mouse into them.
+    // Setting max-scroll-amount="0%" makes it work only on windows already fully on screen.
+    // (Off together with warp-mouse-to-focus: without warping, a nudge of the mouse
+    // would hand focus back to the window under the cursor after a keyboard switch.)
+    // focus-follows-mouse max-scroll-amount="0%"
+}
+
+gestures {
+    dnd-edge-view-scroll {
+        trigger-width 30
+        delay-ms 100
+        max-speed 1500
+    }
+
+    dnd-edge-workspace-switch {
+        trigger-height 50
+        delay-ms 100
+        max-speed 1500
+    }
+
+    hot-corners {
+        // off
+        top-left
+        // top-right
+        // bottom-left
+        // bottom-right
+    }
+}

@@ -1,0 +1,204 @@
+window-rule {
+    // This regular expression is intentionally made as specific as possible,
+    // since this is the default config, and we want no false positives.
+    // You can get away with just app-id="wezterm" if you want.
+    match app-id=r#"^org\.wezfurlong\.wezterm$"#
+    default-column-width {}
+}
+
+// Open the satty annotation window as floating.
+window-rule {
+    match app-id=r#"^com\.gabm\.satty$"#
+    open-floating true
+}
+
+// Open the Firefox picture-in-picture player as floating by default.
+window-rule {
+    // This app-id regular expression will work for both:
+    // - host Firefox (app-id is "firefox")
+    // - Flatpak Firefox (app-id is "org.mozilla.firefox")
+    match app-id=r#"firefox$"# title="^Picture-in-Picture$"
+    open-floating true
+}
+
+// File management and chat are short-lived utility windows in this workflow.
+window-rule {
+    match app-id=r#"(?i)^thunar$"#
+    open-floating true
+    default-column-width  { proportion 0.5; }
+    default-window-height { fixed 480; }
+    default-floating-position x=32 y=32 relative-to="bottom-left"
+}
+
+window-rule {
+    match app-id=r#"^(linuxqq|com\.tencent\.qq)$"#
+    open-floating true
+    default-floating-position x=32 y=32 relative-to="bottom-right"
+}
+
+// Only the dedicated scratch terminal floats; ordinary Kitty windows still tile.
+window-rule {
+    match app-id=r#"^temp-terminal$"#
+    open-floating true
+    default-column-width  { proportion 0.5; }
+    default-window-height { fixed 480; }
+    default-floating-position x=0 y=16 relative-to="top"
+}
+
+window-rule {
+    match app-id=r#"^temp-swayimg$"#
+    open-floating true
+    default-column-width  { proportion 0.5; }
+    default-window-height { fixed 700; }
+    // default-floating-position x=0 y=0
+}
+
+// Videos opened from lf should float like its dedicated swayimg viewer.
+window-rule {
+    match app-id=r#"^temp-mpv$"#
+    open-floating true
+    default-column-width  { proportion 0.5; }
+    default-window-height { fixed 700; }
+    // default-floating-position x=0 y=0
+}
+// Keep GPG passphrase prompts compact and centered.
+// This matches the GTK, GNOME and Qt pinentry frontends.
+window-rule {
+    match app-id=r#"(?i)^pinentry(?:-.*)?$"#
+    open-floating true
+    default-column-width  { fixed 520; }
+    default-window-height { fixed 240; }
+}
+
+// Example: block out two password managers from screen capture.
+// (This example rule is commented out with a "/-" in front.)
+window-rule {
+    match app-id=r#"^org\.keepassxc\.KeePassXC$"#
+    match app-id=r#"^org\.gnome\.World\.Secrets$"#
+
+    block-out-from "screen-capture"
+
+    // Use this instead if you want them visible on third-party screenshot tools.
+    // block-out-from "screencast"
+}
+
+// Enable rounded corners for all windows.
+window-rule {
+    // Hyprland branch: rounding 10.
+    geometry-corner-radius 10
+    clip-to-geometry true
+    // Don't paint the border colour behind the window: otherwise semi-transparent
+    // windows (kitty, background_opacity 0.75) get tinted by the rose gradient.
+    draw-border-with-background false
+}
+
+// Blur behind kitty (semi-transparent), like Hyprland's global blur.
+window-rule {
+    match app-id="^kitty$"
+    background-effect {
+        blur true
+    }
+}
+
+// Floating kitty (temp-terminal, ncmpcpp…) blurs the windows below it, not just the
+// wallpaper. Experimental in 26.04: no blur during open/close animation or drag.
+window-rule {
+    match app-id="^(temp-terminal|ncmpcpp-scratch)$"
+    match app-id="^kitty$" is-floating=true
+    background-effect {
+        xray true
+        blur true
+    }
+}
+
+// Floating windows sit above the tiles: give them a deeper, softer shadow so they
+// read as lifted. Tiled windows keep the tight shadow from layout {}.
+window-rule {
+    match is-floating=true
+    shadow {
+        softness 30
+        spread 4
+        offset x=0 y=8
+        color "#000000b0"
+    }
+}
+
+window-rule {
+    match app-id=r#"telegram"#
+    open-floating true
+    default-column-width { proportion 0.6; }
+    default-window-height { fixed 600; }
+    default-floating-position x=32 y=32 relative-to="top-left"
+}
+
+window-rule {
+    match app-id=r#"cider"#
+    open-floating true
+    default-column-width { proportion 0.7; }
+    default-window-height { fixed 600; }
+    default-floating-position x=32 y=32 relative-to="bottom-right"
+}
+
+window-rule {
+    match app-id=r#"^ncmpcpp-scratch$"#
+    open-floating true
+    default-column-width { proportion 0.7; }
+    default-window-height { fixed 500; }
+    default-floating-position x=22 y=22 relative-to="bottom-left"
+}
+
+window-rule {
+    match app-id=r#"QQ"#
+    open-floating true
+    default-column-width { proportion 0.5; }
+    default-window-height { fixed 500; }
+    default-floating-position x=32 y=32 relative-to="top-right"
+}
+
+window-rule {
+    match app-id=r#"eu.betterbird.Betterbird"#
+    open-floating true
+    default-column-width { proportion 0.7; }
+    default-window-height { fixed 600; }
+    default-floating-position x=32 y=32 relative-to="bottom-left"
+}
+
+window-rule {
+    match title="^(Open File|Save As|Save File)"
+    match app-id="^xdg-desktop-portal-gtk$"
+    open-floating true
+    default-column-width  { proportion 0.5; }
+    default-window-height { proportion 0.6; }
+}
+
+window-rule {
+    match app-id="^(firefox|chromium|steam)$"
+    exclude title="^Picture.in.Picture$"
+    exclude app-id="^steam$" title=r#"^(Friends List|Steam Settings|notificationtoasts_\d+_desktop)$"#
+    open-maximized true
+}
+
+window-rule {
+    match app-id=r#"^(org\.kde\.(krita|kdenlive)|blender|darktable|org\.wireshark\.Wireshark|code|obsidian|libreoffice-.*|kicad|pcbnew|eeschema)$"#
+    open-maximized true
+}
+
+window-rule {
+    match app-id="^steam$" title=r#"^notificationtoasts_\d+_desktop$"#
+    default-floating-position x=10 y=10 relative-to="bottom-right"
+    open-focused false
+}
+
+window-rule {
+    match title="^GNU Image Manipulation Program$"
+    open-focused false
+    open-maximized true
+}
+
+window-rule {
+    match app-id=r#"^(org\.pulseaudio\.pavucontrol|blueman-manager|nwg-look|nwg-displays|qt5ct|qt6ct|kvantummanager|org\.fcitx\..*|fcitx5-config-qt|com\.github\.tchx84\.Flatseal|org\.kde\.kalk|org\.gnome\.PowerStats)$"#
+    open-floating true
+    default-column-width  { proportion 0.5; }
+    default-window-height { proportion 0.6; }
+}
+

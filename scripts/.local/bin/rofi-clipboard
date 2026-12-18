@@ -1,12 +1,18 @@
 #!/usr/bin/env bash
-# Clipboard history picker: cliphist + rofi (theme: ~/.config/rofi/pink-list.rasi).
-# rofi counterpart of waybar-clipboard (fuzzel).
+# Clipboard history picker: cliphist + rofi, in the launcher style (theme rice-launcher,
+# same as Mod+D without the tabs). Used by niri's Mod+Shift+V and Waybar's clipboard button.
+# fuzzel counterpart: waybar-clipboard.
 
 entries=$(cliphist list)
 [ -n "$entries" ] || exit 0
 
 # cliphist lines are "<id>\t<content>": show only the content, return the whole line.
+# Nothing is copied on Esc.
 selection=$(printf '%s\n' "$entries" | rofi -dmenu -i -no-show-icons \
-    -theme pink-list -p "Clipboard" \
+    -theme rice-launcher \
+    -theme-str 'mainbox { children: [ inputbar, listview ]; } entry { placeholder: "Search clipboard…"; } window { width: 640px; }' \
     -display-columns 2 -display-column-separator '\t')
+# Old pink-list look:
+#   rofi -dmenu -i -no-show-icons -theme pink-list -p "Clipboard" \
+#       -display-columns 2 -display-column-separator '\t'
 [ -n "$selection" ] && printf '%s' "$selection" | cliphist decode | wl-copy
