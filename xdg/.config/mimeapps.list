@@ -38,3 +38,5 @@ application/pdf=firefox.desktop;com.github.jeromerobert.pdfarranger.desktop;libr
 application/x-zerosize=org.kde.kate.desktop;
 image/jpeg=firefox.desktop;
 image/tiff=org.kde.gwenview.desktop;
+image/heif=gimp.desktop;
+application/zip=org.kde.ark.desktop;

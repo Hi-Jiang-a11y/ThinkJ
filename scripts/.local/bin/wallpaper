@@ -44,7 +44,8 @@ apply() {
     fi
     awww img "$file" "${transition[@]}" \
         --transition-duration 1.2 --transition-fps 60 --transition-step 90 \
-    && ln -sfn "$(readlink -f "$file")" "$CURRENT"
+    && ln -sfn "$(readlink -f "$file")" "$CURRENT" \
+    && { hyprlock-theme "$CURRENT" >/dev/null 2>&1 & }   # lock-screen text colours follow the wallpaper
 }
 
 # Cached square thumbnails (rofi icon boxes are square), rebuilt when the source is newer

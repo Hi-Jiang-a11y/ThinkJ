@@ -106,7 +106,7 @@ window-rule {
     match app-id="^(temp-terminal|ncmpcpp-scratch)$"
     match app-id="^kitty$" is-floating=true
     background-effect {
-        xray true
+        xray false
         blur true
     }
 }
@@ -196,9 +196,13 @@ window-rule {
 }
 
 window-rule {
-    match app-id=r#"^(org\.pulseaudio\.pavucontrol|blueman-manager|nwg-look|nwg-displays|qt5ct|qt6ct|kvantummanager|org\.fcitx\..*|fcitx5-config-qt|com\.github\.tchx84\.Flatseal|org\.kde\.kalk|org\.gnome\.PowerStats)$"#
+    match app-id=r#"^(org\.pulseaudio\.pavucontrol|blueman-manager|nwg-look|nwg-displays|qt5ct|qt6ct|kvantummanager|org\.fcitx\..*|fcitx5-config-qt|com\.github\.tchx84\.Flatseal|org\.kde\.kalk|org\.gnome\.PowerStats|org\.gnome\.seahorse\.Application)$"#
     open-floating true
     default-column-width  { proportion 0.5; }
     default-window-height { proportion 0.6; }
 }
 
+window-rule {
+    match title="^Unlock Keyring$"
+    open-focused true
+}
